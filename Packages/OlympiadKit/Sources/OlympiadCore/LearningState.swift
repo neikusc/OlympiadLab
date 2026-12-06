@@ -146,6 +146,12 @@ public struct LearningState: Codable, Equatable, Sendable {
         return attempt.id
     }
 
+    public mutating func start(profileID: UUID, requestID: UUID,
+                               catalog: some OfficialCatalogReading, now: Date) throws -> UUID {
+        try start(profileID: profileID, requestID: requestID, tests: catalog.approvedTests,
+                  problems: catalog.approvedProblems, now: now, topics: catalog.topics)
+    }
+
     @discardableResult
     public mutating func withAttempt<T>(_ id: UUID, profileID: UUID,
                                         _ operation: (inout OfficialAttempt) throws -> T) throws -> T {

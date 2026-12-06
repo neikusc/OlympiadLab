@@ -76,7 +76,7 @@ public struct ContentReview: Codable, Sendable, Identifiable {
     }
 }
 
-public struct CatalogLibrary: Codable, Sendable {
+public struct CatalogLibrary: Codable, OfficialCatalogReading {
     public private(set) var tests: [TestRevision] = []
     public private(set) var problems: [ProblemRevision] = []
     public private(set) var topics: [Topic] = []

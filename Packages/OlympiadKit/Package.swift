@@ -11,7 +11,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "OlympiadCore"),
-        .target(name: "OlympiadPersistence", linkerSettings: [.linkedLibrary("sqlite3")]),
+        .target(name: "OlympiadPersistence", dependencies: ["OlympiadCore"], linkerSettings: [.linkedLibrary("sqlite3")]),
         .target(name: "OlympiadContent", dependencies: ["OlympiadCore"]),
         .testTarget(name: "OlympiadCoreTests", dependencies: ["OlympiadCore"]),
         .testTarget(name: "OlympiadPersistenceTests", dependencies: ["OlympiadPersistence", "OlympiadCore", "OlympiadContent"]),

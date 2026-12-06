@@ -1,6 +1,28 @@
 # Quickstart Validation — OlympiadLab Version 1.0
 
-Run platform probes now. Run build and acceptance commands after the planned Xcode project, shared scheme, package, and synthetic fixtures exist.
+Use the shared Xcode scheme and isolated original fixtures to reproduce the checks below. See the repository [README](../../README.md) for local installation, importing tests, and backing up learning data.
+
+## Implementation validation
+
+- Host and toolchain were Apple silicon, macOS 26.5.2 (25F84), Xcode 26.6 (17F113), and Apple Swift 6.3.3. The portable Core module compiled and Content and Persistence type-checked for `arm64-apple-ios18.0-simulator` using iPhoneSimulator SDK 26.5.
+- The Swift package suite passed 42 cases, including grade eligibility, exact numeric boundaries, single-choice submission, quotas, capped clock rollback, paused closure, badges, mastery, revision approval, concurrent start retries, durable settings, cross-profile denial, rollover recovery, migration and encrypted restore.
+- The native macOS suite passed three cases. It launched a fresh isolated workspace, verified student denial of protected actions, and used the actual parent and student UI to stage and approve a sample, change a multiple-choice selection without submitting it, submit once, and open the finalized result in review.
+- The local Release bundle is `arm64`, targets macOS 15, and uses ad hoc signing. Signature inspection verifies App Sandbox and user-selected file access, with network and debugging entitlements absent.
+- The approved-test integration test submits and pauses a test, reopens the SQLite store, resumes on the next day, finalizes and reviews it, and restores it alongside another paused profile. The [schema 1 fixture](../../Tests/Fixtures/Compatibility/README.md) independently verifies opening the captured database and recovering its historical figure references.
+- Device-local parent recovery requires an independent recovery code and macOS authentication. Immutable revision assets are digest-addressed within the SQLite snapshot so backup and restore can verify and switch the entire record set atomically. Synthetic content is staged pending review.
+
+### Release qualification still open
+
+- Run the full acceptance matrix, including the offline walkthrough, minimum macOS 15 layout and VoiceOver, actual system sleep and clock changes, native credential recovery, and interrupted or canceled restores. Automated simulations cover portions of these scenarios.
+- Validate installation replacement in an isolated account using the intended production signing identity. Version 1.0 has a captured synthetic schema 1 database and content. Publisher-signed replacement and production release acceptance still require the release environment.
+- The remaining [implementation tasks](tasks.md) include manual qualification and broader app-level or fault-injection regressions. The implementation proceeded under the approved reviewer-checklist override.
+
+| Evidence still needed | Open tasks |
+| --- | --- |
+| Expanded authorization, timed and interrupted transactions, restore and compatibility cases | T006, T007, T023, T024, T043, T046, T047 |
+| Selection and finalization UI, dashboard projections and minimum-size math rendering | T015, T035, T039 |
+| End-to-end walkthroughs for testing, recovery, review, badge progression, charts, content readability, and offline protected operations | T022, T027, T030, T033, T037, T042, T045 |
+| Release qualification, publisher-signed replacement and release disposition | T049, T050 |
 
 ## Environment
 

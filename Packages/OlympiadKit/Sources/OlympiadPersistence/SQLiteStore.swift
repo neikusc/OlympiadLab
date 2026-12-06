@@ -1,9 +1,10 @@
 import Darwin
 import Foundation
+import OlympiadCore
 
 /// A single durable application state. Mutations are serialized across actors and processes.
 /// Historical content and its immutable asset bytes belong to the state, never the app bundle.
-public actor SQLiteStore<State: Codable & Sendable> {
+public actor SQLiteStore<State: Codable & Sendable>: LearningTransactions {
     private let layout: StoreLayout
 
     /// Qualify the version-zero migration with synthetic data in a newly owned scratch store.

@@ -59,8 +59,7 @@ private let repository = URL(fileURLWithPath: #filePath)
     let request = UUID()
     await #expect(throws: LearningError.self) {
         try await store.update { state in
-            try state.learning.start(profileID: child.id, requestID: request, tests: state.catalog.approvedTests,
-                                     problems: state.catalog.approvedProblems, now: now)
+            try state.learning.start(profileID: child.id, requestID: request, catalog: state.catalog, now: now)
         }
     }
     try await store.update { state in
@@ -72,8 +71,7 @@ private let repository = URL(fileURLWithPath: #filePath)
     }
     let concurrent = try SQLiteStore(root: root, initial: IntegrationStore())
     let start: @Sendable (inout IntegrationStore) throws -> UUID = { state in
-        try state.learning.start(profileID: child.id, requestID: request, tests: state.catalog.approvedTests,
-                                 problems: state.catalog.approvedProblems, now: now, topics: state.catalog.topics)
+        try state.learning.start(profileID: child.id, requestID: request, catalog: state.catalog, now: now)
     }
     async let firstID = store.update(start)
     async let retriedID = concurrent.update(start)
