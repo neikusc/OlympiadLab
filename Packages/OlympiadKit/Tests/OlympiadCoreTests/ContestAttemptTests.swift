@@ -26,3 +26,13 @@ import Testing
     try restored.validate()
     #expect(restored == contest)
 }
+
+@Test func allBlankContestReceivesZeroOutOfTheWholeTest() throws {
+    let start = Date(timeIntervalSince1970: 100)
+    var contest = try ContestAttempt(profileID: UUID(), contestID: "sample", title: "Sample contest",
+                                     documentDigest: "revision", questionCount: 3, choices: ["A", "B"], startedAt: start)
+    try contest.submit(key: ["A", "A", "B"], at: start)
+    #expect(contest.correctCount == 0)
+    #expect(contest.questionCount == 3)
+    #expect(contest.answers.isEmpty)
+}

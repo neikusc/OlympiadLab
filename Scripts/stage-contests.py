@@ -1,9 +1,10 @@
-"""Index the personal contest PDF archive and preserve the original booklets."""
+"""Build a question-by-question contest library from local source materials."""
 
 import json
 import hashlib
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -15,6 +16,8 @@ SERIES = {
 }
 
 BEAVER_KEYS = json.loads(Path(__file__).with_name("beaver-keys.json").read_text(encoding="utf-8"))
+KANGAROO_KEY = json.loads(Path(__file__).with_name("kangaroo-2025-key.json").read_text(encoding="utf-8"))
+RENDERER = Path(__file__).with_name("extract-beaver-questions.swift")
 
 
 def check_pdf(path):
@@ -31,12 +34,53 @@ def digest(path):
     return checksum.hexdigest()
 
 
-def answer_sheet(series, year, paper, solutions, paper_digest):
+def copy_figure(folder, target, path, alt):
+    native_path = Path(path)
+    if (native_path.is_absolute() or len(native_path.parts) != 2 or native_path.parts[0] != "figures"
+            or native_path.suffix.lower() != ".png"):
+        raise ValueError(f"Unexpected figure path: {path}")
+    name = native_path.name
+    source = folder / native_path
+    with source.open("rb") as image:
+        if image.read(8) != b"\x89PNG\r\n\x1a\n":
+            raise ValueError(f"Invalid question image: {source}")
+    shutil.copyfile(source, target / name)
+    return {"file": name, "alt": alt}
+
+
+def beaver_questions(paper, target, pages, paper_digest, cache):
+    rendered = cache / f"{paper_digest}-{digest(RENDERER)}"
+    if not rendered.is_dir():
+        with tempfile.TemporaryDirectory(dir=cache) as temporary:
+            output = Path(temporary) / "questions"
+            output.mkdir()
+            renderer = cache / f"beaver-renderer-{digest(RENDERER)}"
+            if not renderer.is_file():
+                temporary_renderer = Path(temporary) / "renderer"
+                subprocess.run(["/usr/bin/xcrun", "swiftc", "-O", "-module-cache-path", str(cache / "modules"),
+                                str(RENDERER), "-o", str(temporary_renderer)], check=True)
+                temporary_renderer.replace(renderer)
+            plan = [{"pdf": str(paper), "destination": str(output), "pages": pages}]
+            subprocess.run([str(renderer)], input=json.dumps(plan), text=True, check=True)
+            output.replace(rendered)
+    questions = []
+    for index in range(len(pages)):
+        stem = f"question-{index + 1}"
+        image = stem + ".png"
+        shutil.copyfile(rendered / image, target / image)
+        page_text = (rendered / (stem + ".txt")).read_text(encoding="utf-8").strip()
+        questions.append({"artwork": {"file": image, "alt": page_text},
+                          "choices": [{"id": letter} for letter in "ABCD"]})
+    return questions
+
+
+def answer_sheet(series, year, paper, solutions, paper_digest, target, cache):
     if series == "cemc-bcc-grade-5-6" and year in BEAVER_KEYS:
         key = BEAVER_KEYS[year]
         if paper_digest != key["problemsSHA256"] or not solutions.is_file() or digest(solutions) != key["solutionsSHA256"]:
             raise ValueError(f"The checked booklet or solution key has changed: {paper.parent}")
-        return {"choices": list("ABCD"), "questionPages": key["questionPages"], "answerKey": list(key["answers"])}
+        questions = beaver_questions(paper, target, key["questionPages"], paper_digest, cache)
+        return {"choices": list("ABCD"), "questions": questions, "answerKey": list(key["answers"])}
 
     metadata = paper.with_name("contest.json")
     if metadata.is_file():
@@ -49,11 +93,31 @@ def answer_sheet(series, year, paper, solutions, paper_digest):
                 or any([choice["id"] for choice in question["choices"]] != options or question["source_page"] < 1
                        for question in questions)):
             raise ValueError(f"Inconsistent answer sheet in {metadata}")
-        return {"choices": options, "questionPages": [question["source_page"] - 1 for question in questions]}
-    return {}
+        native_questions = []
+        for question in questions:
+            choices = []
+            for option in question["choices"]:
+                choice = {"id": option["id"], "text": option.get("text")}
+                if option.get("image"):
+                    choice["figure"] = copy_figure(paper.parent, target, option["image"], f"Illustration for choice {option['id']}")
+                if not (choice.get("text") or choice.get("figure")):
+                    raise ValueError(f"Missing choice content in {metadata}, question {question['number']}")
+                choices.append(choice)
+            figures = [copy_figure(paper.parent, target, figure["file"], figure.get("alt") or "Question illustration")
+                       for figure in question["figures"]]
+            if not question["statement"].strip():
+                raise ValueError(f"Missing question statement in {metadata}, question {question['number']}")
+            native_questions.append({"statement": question["statement"], "figures": figures, "choices": choices})
+        bundle = {"choices": options, "questions": native_questions}
+        if series == "math-kangaroo-usa-grade-5-6" and year == "2025":
+            if paper_digest != KANGAROO_KEY["problemsSHA256"]:
+                raise ValueError(f"The checked Math Kangaroo booklet changed: {paper}")
+            bundle["answerKey"] = list(KANGAROO_KEY["answers"])
+        return bundle
+    raise ValueError(f"No individual question content is available for {paper}")
 
 
-def stage(source, destination):
+def stage(source, destination, cache):
     contests = []
     known_ids = set()
     papers = sorted(source.rglob("problems.pdf"))
@@ -71,17 +135,15 @@ def stage(source, destination):
         target = destination / contest_id
         target.mkdir()
         solutions = folder / "solutions.pdf"
-        for booklet in [paper, solutions] if solutions.is_file() else [paper]:
-            check_pdf(booklet)
-            shutil.copyfile(booklet, target / booklet.name)
-        for source_readme, name in [(series / "README.md", "series-source.md"), (folder / "README.md", "contest-source.md")]:
-            if source_readme.is_file():
-                shutil.copyfile(source_readme, target / name)
+        check_pdf(paper)
         paper_digest = digest(paper)
+        sheet = answer_sheet(series.name, folder.name, paper, solutions, paper_digest, target, cache)
+        if "answerKey" in sheet and (len(sheet["answerKey"]) != len(sheet["questions"])
+                                     or not set(sheet["answerKey"]) <= set(sheet["choices"])):
+            raise ValueError(f"Invalid answer key for {paper}")
         contests.append({
             "id": contest_id, "title": title, "subject": subject, "year": int(folder.name),
-            "grades": grades, "hasSolutions": solutions.is_file(), "documentDigest": paper_digest,
-            **answer_sheet(series.name, folder.name, paper, solutions, paper_digest),
+            "grades": grades, "documentDigest": paper_digest, **sheet,
         })
     contests.sort(key=lambda contest: (contest["subject"], contest["title"], -contest["year"]))
     (destination / "index.json").write_text(json.dumps(contests, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -94,7 +156,7 @@ def stage_build_resources(source, destination, scratch):
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=scratch) as directory:
         staged = Path(directory) / "ContestArchive"
-        stage(source, staged)
+        stage(source, staged, scratch)
         if destination.is_symlink():
             destination.unlink()
         elif destination.exists():
@@ -105,5 +167,5 @@ def stage_build_resources(source, destination, scratch):
 if __name__ == "__main__":
     try:
         stage_build_resources(*(Path(argument) for argument in sys.argv[1:]))
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise SystemExit(str(error)) from error

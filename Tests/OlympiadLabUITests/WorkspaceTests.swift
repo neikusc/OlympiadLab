@@ -86,7 +86,7 @@ final class WorkspaceTests: XCTestCase {
         let beaver = app.buttons["contest-cemc-bcc-grade-5-6-2026"]
         XCTAssertTrue(beaver.waitForExistence(timeout: 8))
         beaver.click()
-        XCTAssertTrue(app.staticTexts["Available · Automatically scored"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["12 questions · Automatically scored"].waitForExistence(timeout: 8))
         app.buttons["start-bundled-contest"].click()
         let verifiedChoice = app.buttons["contest-answer-B"]
         XCTAssertTrue(verifiedChoice.waitForExistence(timeout: 8))
@@ -104,17 +104,26 @@ final class WorkspaceTests: XCTestCase {
         XCTAssertTrue(kangaroo.waitForExistence(timeout: 8))
         XCTAssertFalse(beaver.exists)
         kangaroo.click()
-        XCTAssertTrue(app.staticTexts["Available · Ungraded"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["30 questions · Automatically scored"].waitForExistence(timeout: 8))
         app.buttons["start-bundled-contest"].click()
-        let choice = app.buttons["contest-answer-E"]
+        let firstStatement = app.staticTexts["contest-question-statement"]
+        XCTAssertTrue(firstStatement.waitForExistence(timeout: 8))
+        XCTAssertTrue((firstStatement.value as? String)?.contains("complete the pattern") == true)
+        XCTAssertEqual(app.staticTexts.matching(identifier: "contest-question-statement").count, 1)
+        app.buttons["contest-answer-A"].click()
+        let choice = app.buttons["contest-answer-B"]
         XCTAssertTrue(choice.waitForExistence(timeout: 8))
         choice.click()
         XCTAssertTrue(app.staticTexts["1 answered"].waitForExistence(timeout: 8))
+        app.buttons["contest-next-question"].click()
+        let secondStatement = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "Anna built a wall")).firstMatch
+        XCTAssertTrue(secondStatement.waitForExistence(timeout: 8))
+        XCTAssertEqual(app.staticTexts.matching(identifier: "contest-question-statement").count, 1)
         app.buttons["Submit Contest"].click()
         app.windows.firstMatch.sheets.firstMatch.buttons["Submit Answers"].click()
-        let result = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "Submitted · No answer key")).firstMatch
+        let result = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "1 of 30 correct")).firstMatch
         XCTAssertTrue(result.waitForExistence(timeout: 8))
-        XCTAssertFalse(app.buttons["Solutions"].exists)
+        XCTAssertTrue(app.staticTexts["29 unanswered"].exists)
     }
 
     func testOnlyApprovedSampleCanBeTakenAndChoiceSubmissionIsExplicit() {

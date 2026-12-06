@@ -24,13 +24,17 @@ In Finder, copy `DerivedData/Build/Products/Release/OlympiadLab.app` to Applicat
 
 ## Package the contest library
 
-Building and running the **OlympiadLab** scheme in Xcode automatically includes the contest library from the repository’s `output` folder. The build discovers `problems.pdf` files and includes matching `solutions.pdf` files when available. A source checkout without the local archive builds with an empty library. Original PDF pages contain their figures and source credits.
+Building and running the **OlympiadLab** scheme in Xcode automatically includes the contest library from the repository’s `output` folder. The build loads Math Kangaroo's structured question JSON and figure images. For Beaver, it renders each independently indexed question as a single image to preserve diagrams and labels. Source PDFs remain in `output`. A source checkout without the local archive builds with an empty library.
 
 The app target's build script discovers the archive at build time, so that target disables Xcode's user-script sandbox. The installed app continues to use the macOS App Sandbox.
 
-Run `bash Scripts/package-local.sh` from the repository root to create `dist/OlympiadLab-AppleSilicon-Personal.zip`. Unzip it and copy the app to Applications. The packaged app opens the embedded booklets without needing the original `output` folder. The Math Kangaroo copy is marked for purchaser’s use, so keep this build for personal use.
+Run `bash Scripts/package-local.sh` from the repository root to create `dist/OlympiadLab-AppleSilicon-Personal.zip`. Unzip it and copy the app to Applications. The packaged app opens the embedded questions without needing the original `output` folder. The Math Kangaroo copy is marked for purchaser’s use, so keep this build for personal use.
 
-From the student dashboard select **Choose a Bundled Contest**, choose a booklet, then select **Start Contest**. The packaged contents are ready to use immediately without parent review. The app saves an answer sheet per student. Beaver Computing Challenge is listed under **Computing** and scored using the matching publisher solution booklet. Math Kangaroo is listed under **Mathematics** and saves submitted answers without a score because the purchaser copy has no key. These are untimed contest attempts and do not use official daily test quotas or award official badges. The separate official question bank still requires review for manual imports. Parents can change contest subjects in **Contest Library**.
+From the student dashboard select **Choose a Bundled Contest**, choose a contest, then select **Start Contest**. Work through one question at a time and change or clear selections until **Submit Contest**. The result counts correct answers out of the entire contest. A blank answer earns zero. The app retains prior results and saves in-progress choices by student.
+
+Beaver is listed under **Computing** and uses the matching publisher solution booklets. Math Kangaroo is listed under **Mathematics**. Its key follows the US individual Grades 5–6 booklet. The published solution listing was cross-checked with the printed choices. For question 21, all 15 original bananas and pears must become apples, so all seven final bananas come from original apples, making E the correct option. [Math Kangaroo USA solution listing](https://mathkangaroo.oasis-lms.com/AssetListing/2025-Solutions-Grades-5-6-23082/2025Solutions56edAOG01082-32385)
+
+These are untimed contest attempts. They record results separately from daily official tests and badges. The official question bank still requires review for manual imports. Parents can change contest subjects in **Contest Library**.
 
 ## Set up a student and add content
 

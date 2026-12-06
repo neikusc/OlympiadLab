@@ -29,7 +29,7 @@
   alwaysOutOfDate = 1;
   buildActionMask = 2147483647;
   files = ();
-  inputPaths = ("$(SRCROOT)/Scripts/stage-contests.py", "$(SRCROOT)/Scripts/beaver-keys.json");
+  inputPaths = ("$(SRCROOT)/Scripts/stage-contests.py", "$(SRCROOT)/Scripts/beaver-keys.json", "$(SRCROOT)/Scripts/kangaroo-2025-key.json", "$(SRCROOT)/Scripts/extract-beaver-questions.swift");
   name = "Bundle local contest library";
   outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ContestArchive", "$(TARGET_TEMP_DIR)/ContestArchiveStaging");
   runOnlyForDeploymentPostprocessing = 0;

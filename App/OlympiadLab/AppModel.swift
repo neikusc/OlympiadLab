@@ -78,8 +78,8 @@ final class AppModel {
             if let active = attempts.first(where: {
                 $0.profileID == student && $0.contestID == contest.id && $0.documentDigest == sheet.digest && $0.submittedAt == nil
             }) { return active.id }
-            let attempt = try ContestAttempt(profileID: student, contestID: contest.id, title: "\(contest.title) \(contest.year)",
-                                             documentDigest: sheet.digest, questionCount: sheet.pages.count,
+            let attempt = try ContestAttempt(profileID: student, contestID: contest.id, title: contest.displayTitle,
+                                             documentDigest: sheet.digest, questionCount: sheet.questionCount,
                                              choices: sheet.choices, startedAt: clock())
             attempts.append(attempt)
             state.archivedContestAttempts = attempts

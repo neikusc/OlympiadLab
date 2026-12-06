@@ -86,7 +86,7 @@ struct WorkspaceView: View {
                         Task { await model.perform { attemptID = try await model.start(); page = .test } }
                     }, openContests: { page = .contests })
                 case .contests:
-                    ContestLibraryView(model: model)
+                    ContestLibraryView(model: model, zoom: textScale)
                 case .test:
                     if let attemptID, let attempt = model.attempt(attemptID, owner: id) {
                         OfficialTestView(model: model, attempt: attempt, scale: textScale) {
