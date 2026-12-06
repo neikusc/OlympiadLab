@@ -93,7 +93,7 @@ final class WorkspaceTests: XCTestCase {
         verifiedChoice.click()
         XCTAssertTrue(app.staticTexts["1 answered"].waitForExistence(timeout: 8))
         app.buttons["Submit Contest"].click()
-        app.buttons["Submit Answers"].click()
+        app.windows.firstMatch.sheets.firstMatch.buttons["Submit Answers"].click()
         let scored = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "1 of 12 correct")).firstMatch
         XCTAssertTrue(scored.waitForExistence(timeout: 8))
         let filter = app.popUpButtons["contest-subject-filter"]
@@ -111,7 +111,7 @@ final class WorkspaceTests: XCTestCase {
         choice.click()
         XCTAssertTrue(app.staticTexts["1 answered"].waitForExistence(timeout: 8))
         app.buttons["Submit Contest"].click()
-        app.buttons["Submit Answers"].click()
+        app.windows.firstMatch.sheets.firstMatch.buttons["Submit Answers"].click()
         let result = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "Submitted · No answer key")).firstMatch
         XCTAssertTrue(result.waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["Solutions"].exists)
