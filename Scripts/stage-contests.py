@@ -5,6 +5,7 @@ import hashlib
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -23,8 +24,11 @@ def check_pdf(path):
 
 
 def digest(path):
+    checksum = hashlib.sha256()
     with path.open("rb") as source:
-        return hashlib.file_digest(source, "sha256").hexdigest()
+        for block in iter(lambda: source.read(1 << 20), b""):
+            checksum.update(block)
+    return checksum.hexdigest()
 
 
 def answer_sheet(series, year, paper, solutions, paper_digest):
@@ -53,8 +57,6 @@ def stage(source, destination):
     contests = []
     known_ids = set()
     papers = sorted(source.rglob("problems.pdf"))
-    if not papers:
-        raise ValueError(f"No contest booklets found under {source}")
     destination.mkdir(parents=True)
     for paper in papers:
         folder = paper.parent
@@ -86,8 +88,22 @@ def stage(source, destination):
     print(f"Bundled {len(contests)} contests from {source}")
 
 
+def stage_build_resources(source, destination, scratch):
+    if destination.name != "ContestArchive":
+        raise ValueError(f"Expected a generated ContestArchive directory, got {destination}")
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch) as directory:
+        staged = Path(directory) / "ContestArchive"
+        stage(source, staged)
+        if destination.is_symlink():
+            destination.unlink()
+        elif destination.exists():
+            shutil.rmtree(destination)
+        shutil.move(str(staged), str(destination))
+
+
 if __name__ == "__main__":
     try:
-        stage(Path(sys.argv[1]), Path(sys.argv[2]))
+        stage_build_resources(*(Path(argument) for argument in sys.argv[1:]))
     except (OSError, ValueError) as error:
         raise SystemExit(str(error)) from error

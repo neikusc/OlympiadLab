@@ -13,9 +13,14 @@ xcodebuild -project OlympiadLab.xcodeproj -scheme OlympiadLab -configuration Rel
 
 app_path="$work_dir/OlympiadLab.app"
 ditto DerivedData/Build/Products/Release/OlympiadLab.app "$app_path"
-python3 Scripts/stage-contests.py output "$app_path/Contents/Resources/ContestArchive"
+/usr/bin/python3 - "$app_path/Contents/Resources/ContestArchive/index.json" <<'PY'
+import json
+import sys
 
-codesign --force --sign - --options runtime --entitlements App/OlympiadLab/OlympiadLab.entitlements "$app_path"
+with open(sys.argv[1], encoding="utf-8") as index:
+    if not json.load(index):
+        sys.exit("No personal contest booklets were found under output.")
+PY
 codesign --verify --deep --strict "$app_path"
 archive_name=OlympiadLab-AppleSilicon-Personal.zip
 ditto -c -k --sequesterRsrc --keepParent "$app_path" "$work_dir/$archive_name"
