@@ -27,6 +27,7 @@ final class LocalCredentials {
         let verifier: Data
         var failed: Int = 0
         var until: Date?
+        var passwordless: Bool?
     }
 
     private let service: String
@@ -45,6 +46,15 @@ final class LocalCredentials {
         try read(account) != nil
     }
 
+    func allowsPasswordlessAccess(for student: UUID) throws -> Bool {
+        try read(student.uuidString)?.passwordless == true
+    }
+
+    func allowPasswordlessAccess(for student: UUID, createOnly: Bool = false) throws {
+        let record = Credential(salt: Data(), verifier: Data(), passwordless: true)
+        try write(record, for: student.uuidString, createOnly: createOnly)
+    }
+
     func set(_ password: String, for account: String, createOnly: Bool = false) throws {
         guard password.count >= 8, password.utf8.count <= 1024 else { throw AppAccessError.invalidPassword }
         var bytes = [UInt8](repeating: 0, count: 32)
@@ -57,7 +67,9 @@ final class LocalCredentials {
     }
 
     func verify(_ password: String, for account: String) throws {
-        guard password.utf8.count <= 1024, var record = try read(account) else { throw AppAccessError.denied }
+        guard password.utf8.count <= 1024, var record = try read(account), record.passwordless != true else {
+            throw AppAccessError.denied
+        }
         if let until = record.until, until > .now { throw AppAccessError.locked }
         let candidate = try Self.derive(password, salt: record.salt)
         var mismatch: UInt8 = 0

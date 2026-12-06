@@ -13,6 +13,7 @@ struct ApplicationState: Codable, Sendable {
     var assets: [String: Data] = [:]
     var protectedSetup = false
     var mutationSequence: UInt64?
+    var archivedContestSubjects: [String: String]?
 }
 
 @MainActor @Observable
@@ -35,9 +36,14 @@ final class AppModel {
 
     private let credentials: LocalCredentials
     private let clock: @Sendable () -> Date
+    let contestDirectory: URL?
+    let archivedContests: [ArchivedContest]
 
     init(clock: @escaping @Sendable () -> Date = { .now }) {
         self.clock = clock
+        let directory = Bundle.main.resourceURL?.appendingPathComponent("ContestArchive", isDirectory: true)
+        contestDirectory = directory
+        archivedContests = directory.map(ArchivedContest.load(in:)) ?? []
         let session = Self.testSession
         credentials = LocalCredentials(
             service: "org.olympiadlab.mac.credentials",
@@ -54,6 +60,19 @@ final class AppModel {
     }
 
     var profiles: [StudentProfile] { role == .developer ? [] : state.learning.profiles }
+
+    func subject(for contest: ArchivedContest) -> String {
+        state.archivedContestSubjects?[contest.id] ?? contest.subject
+    }
+
+    func setSubject(_ value: String, for contest: ArchivedContest) async throws {
+        guard role == .parent, archivedContests.contains(where: { $0.id == contest.id }) else { throw AppAccessError.denied }
+        let value = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard (1...60).contains(value.count), !value.contains(where: \.isNewline) else { throw LearningError.invalidSettings }
+        let subject = (archivedContests.map(subject(for:)).first { $0.caseInsensitiveCompare(value) == .orderedSame }) ?? value
+        let id = contest.id
+        try await update { $0.archivedContestSubjects = ($0.archivedContestSubjects ?? [:]).merging([id: subject]) { _, new in new } }
+    }
     var studentID: UUID? { if case let .student(id) = role { return id }; return nil }
     var catalog: CatalogLibrary { role == .parent || role == .developer ? state.catalog : CatalogLibrary() }
     var topics: [Topic] { state.catalog.topics.isEmpty ? Topic.mathematics : state.catalog.topics }
@@ -144,9 +163,19 @@ final class AppModel {
         case .developer: try credentials.verify(password, for: LocalCredentials.developer)
         case let .student(id):
             guard state.learning.profiles.contains(where: { $0.id == id }) else { throw AppAccessError.denied }
-            try credentials.verify(password, for: id.uuidString)
+            let passwordless = try credentials.allowsPasswordlessAccess(for: id)
+            if !password.isEmpty || !passwordless {
+                try credentials.verify(password, for: id.uuidString)
+            }
         }
         self.role = role
+    }
+
+    func allowsPasswordlessAccess(for student: UUID) throws -> Bool {
+        guard role == nil, state.learning.profiles.contains(where: { $0.id == student }) else {
+            throw AppAccessError.denied
+        }
+        return try credentials.allowsPasswordlessAccess(for: student)
     }
 
     func lock() async {
@@ -164,7 +193,11 @@ final class AppModel {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let profile = StudentProfile(name: name)
         try profile.validate()
-        try credentials.set(password, for: profile.id.uuidString)
+        if password.isEmpty {
+            try credentials.allowPasswordlessAccess(for: profile.id, createOnly: true)
+        } else {
+            try credentials.set(password, for: profile.id.uuidString, createOnly: true)
+        }
         let editingRole = role ?? .student(profile.id)
         try await update { try $0.learning.saveProfile(profile, role: editingRole) }
         if role == nil { role = .student(profile.id) }
@@ -184,8 +217,13 @@ final class AppModel {
         guard role == .parent, state.learning.profiles.contains(where: { $0.id == id }) else {
             throw AppAccessError.denied
         }
-        try credentials.set(password, for: id.uuidString)
-        notice = "Student passphrase updated."
+        if password.isEmpty {
+            try credentials.allowPasswordlessAccess(for: id)
+            notice = "This student can now open their profile without a passphrase."
+        } else {
+            try credentials.set(password, for: id.uuidString)
+            notice = "Student passphrase updated."
+        }
     }
 
     func setDeveloperCredential(_ password: String) throws {

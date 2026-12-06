@@ -22,10 +22,16 @@ xcodebuild -project OlympiadLab.xcodeproj -scheme OlympiadLab \
 
 In Finder, copy `DerivedData/Build/Products/Release/OlympiadLab.app` to Applications. The local build uses an ad hoc signature. Use the same approved production signing identity and bundle identifier `org.olympiadlab.mac` for publisher-distributed updates.
 
+## Package the contest library
+
+Run `bash Scripts/package-local.sh` from the repository root to create `dist/OlympiadLab-AppleSilicon-Personal.zip`. Unzip it and copy the app to Applications. The app opens the embedded booklets from **Contest Library** without needing the original `output` folder. The packaging command discovers all `problems.pdf` files below `output` and includes matching `solutions.pdf` files when available. Original PDF pages contain their figures and source credits. The Math Kangaroo copy is marked for purchaser’s use, so keep this build for personal use.
+
+The library classifies Beaver Computing Challenge as **Computing** and Math Kangaroo as **Mathematics**. Parents can change individual labels in **Contest Library**. Labels are saved with learning data. The PDF library is for ungraded practice. Official timed and graded tests use the validated, approved question bank.
+
 ## Set up a student and add content
 
 1. Set up parent access and retain the separate recovery code privately. To recover parent access, use that code and macOS authentication. A Mac login alone provides no parent access on a shared computer.
-2. Create a student profile or let the student create their own profile. In the parent workspace assign the grade and test settings.
+2. Create a student profile or let the student create their own profile. Leave the passphrase blank to allow anyone in the current Mac account to open that profile in one click. A parent can set, replace, or remove a child’s passphrase under **Students → Settings → Change Student Sign-in**. In the parent workspace assign the grade and test settings.
 3. Open **Question Bank** → **Import Folder** and select a folder conforming to the [content contract](specs/001-olympiad-practice/contracts/test-content.md). Bundled originals are available under **Stage Sample** for grades 3–8.
 4. Review and approve the exact problem and test revisions before the student can use them. The importer performs structural checks. A parent or authorized developer records mathematical approval.
 
@@ -33,6 +39,6 @@ In Finder, copy `DerivedData/Build/Products/Release/OlympiadLab.app` to Applicat
 
 The app stores its learning database and referenced content beneath its app container’s Application Support directory, in the `OlympiadLab` folder. For a sandboxed production install the usual path is `~/Library/Containers/org.olympiadlab.mac/Data/Library/Application Support/OlympiadLab`. Credentials are device-local Keychain items.
 
-Use the parent **Data & Access** tab to export an encrypted backup to a new file in a location you choose. Save the password separately. Restore requires local parent access, the backup password, and confirmation. A verified copy of the previous data is retained through replacement. A restored profile with no local credentials must have its passphrase re-established by the parent.
+Use the parent **Data & Access** tab to export an encrypted backup to a new file in a location you choose. Save the password separately. Restore requires local parent access, the backup password, and confirmation. A verified copy of the previous data is retained through replacement. On a new installation, the parent must set a passphrase or explicitly allow one-click access for each restored profile. Sign-in choices are stored in the local Keychain.
 
 Before updating, export a backup. Quit the old app and replace only its application bundle. Leave the app container in place. Version 1.0 establishes the first production format. Subsequent updates must verify preservation with a supported prior-release database and matching content. See the [release and validation guide](specs/001-olympiad-practice/quickstart.md).

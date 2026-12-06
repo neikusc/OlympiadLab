@@ -9,3 +9,4 @@ xcuserdata/
 *.sqlite-shm
 *.tmp
 /output/
+/dist/

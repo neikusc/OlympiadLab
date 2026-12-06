@@ -40,6 +40,62 @@ final class WorkspaceTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Choose a workspace"].waitForExistence(timeout: 5))
     }
 
+    func testStudentCanReopenAProfileCreatedWithoutPassphrase() {
+        let app = XCUIApplication()
+        app.launchEnvironment["OLYMPIAD_UI_TEST_SESSION"] = UUID().uuidString
+        app.launch()
+
+        let create = app.buttons["Create student profile"]
+        XCTAssertTrue(create.waitForExistence(timeout: 10))
+        create.click()
+        let name = app.textFields["Name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.click()
+        name.typeText("One click student")
+        app.buttons["Continue"].click()
+
+        let dashboard = app.staticTexts["Ask a parent to choose your grade."]
+        XCTAssertTrue(dashboard.waitForExistence(timeout: 8))
+        app.buttons["Lock"].click()
+        let profile = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "One click student, profile ")).firstMatch
+        XCTAssertTrue(profile.waitForExistence(timeout: 6))
+        profile.click()
+
+        XCTAssertTrue(dashboard.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.secureTextFields.firstMatch.exists)
+        XCTAssertFalse(app.buttons["Restore Backup"].exists)
+    }
+
+    func testBundledContestLibraryShowsMathAndComputing() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["OLYMPIAD_UI_TEST_SESSION"] = UUID().uuidString
+        app.launch()
+        let create = app.buttons["Create student profile"]
+        XCTAssertTrue(create.waitForExistence(timeout: 10))
+        create.click()
+        let name = app.textFields["Name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.click()
+        name.typeText("Library student")
+        app.buttons["Continue"].click()
+        XCTAssertTrue(app.staticTexts["Ask a parent to choose your grade."].waitForExistence(timeout: 8))
+
+        let library = app.buttons["Contest Library"]
+        try XCTSkipUnless(library.exists, "Run against a build with the local contest archive embedded.")
+        library.click()
+        XCTAssertTrue(app.staticTexts["Beaver Computing Challenge 2026"].waitForExistence(timeout: 8))
+        let filter = app.popUpButtons["contest-subject-filter"]
+        XCTAssertTrue(filter.exists)
+        filter.click()
+        app.menuItems["Mathematics"].click()
+        let kangaroo = app.staticTexts["Math Kangaroo USA 2025"]
+        XCTAssertTrue(kangaroo.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.staticTexts["Beaver Computing Challenge 2026"].exists)
+        kangaroo.click()
+        XCTAssertTrue(app.staticTexts["Practice booklet · Ungraded"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["Solutions"].exists)
+    }
+
     func testOnlyApprovedSampleCanBeTakenAndChoiceSubmissionIsExplicit() {
         let app = XCUIApplication()
         app.launchEnvironment["OLYMPIAD_UI_TEST_SESSION"] = UUID().uuidString

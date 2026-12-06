@@ -49,6 +49,9 @@ struct WorkspaceView: View {
                         Text(profile.name).foregroundStyle(.secondary)
                     }
                     Button("Dashboard", systemImage: "house") { page = .home }
+                    if !model.archivedContests.isEmpty {
+                        Button("Contest Library", systemImage: "books.vertical") { page = .contests }
+                    }
                     Menu("Text size", systemImage: "textformat.size") {
                         ForEach([1.0, 1.25, 1.5, 1.75, 2.0], id: \.self) { value in
                             Button("\(Int(value * 100))%") { textScale = value }
@@ -82,6 +85,8 @@ struct WorkspaceView: View {
                     }, start: {
                         Task { await model.perform { attemptID = try await model.start(); page = .test } }
                     })
+                case .contests:
+                    ContestLibraryView(model: model)
                 case .test:
                     if let attemptID, let attempt = model.attempt(attemptID, owner: id) {
                         OfficialTestView(model: model, attempt: attempt, scale: textScale) {
@@ -102,7 +107,7 @@ struct WorkspaceView: View {
     }
 }
 
-private enum WorkspacePage { case home, test, review }
+private enum WorkspacePage { case home, contests, test, review }
 
 private struct AccessView: View {
     let model: AppModel
@@ -147,7 +152,7 @@ private struct AccessView: View {
                 } else {
                     VStack(alignment: .leading, spacing: 10) {
                         ForEach(model.profiles) { profile in
-                            Button { begin(.student(profile)) } label: {
+                            Button { chooseStudent(profile) } label: {
                                 HStack {
                                     Image(systemName: "person.crop.circle")
                                     Text(profile.name)
@@ -156,7 +161,7 @@ private struct AccessView: View {
                                     if let grade = profile.grade { Text("Grade \(grade)").foregroundStyle(.secondary) }
                                     Image(systemName: "chevron.right").foregroundStyle(.secondary)
                                 }.frame(maxWidth: .infinity, alignment: .leading).padding(10)
-                            }.buttonStyle(.bordered)
+                            }.buttonStyle(.bordered).disabled(model.busy)
                                 .accessibilityLabel("\(profile.name), profile \(profile.disambiguator)")
                         }
                         Button("Create student profile", systemImage: "person.badge.plus") { begin(.create) }
@@ -185,8 +190,10 @@ private struct AccessView: View {
                 Text(mode.title).font(.title2.bold())
                 if case .create = mode { TextField("Name", text: $name) }
                 if case .recover = mode { TextField("Recovery code", text: $code) }
-                SecureField("Passphrase", text: $passphrase)
-                if mode.id == "setup" || mode.id == "create" || mode.id == "recover" {
+                SecureField(mode.id == "create" ? "Passphrase (optional)" : "Passphrase", text: $passphrase)
+                if mode.id == "create" {
+                    Text("Use at least eight characters or leave blank for one-click access.").foregroundStyle(.secondary)
+                } else if mode.id == "setup" || mode.id == "recover" {
                     Text("Use at least eight characters.").foregroundStyle(.secondary)
                 }
                 if let error = model.error { Text(error).foregroundStyle(.red) }
@@ -207,7 +214,10 @@ private struct AccessView: View {
                                 self.mode = nil
                             }
                         }
-                    }.keyboardShortcut(.defaultAction).disabled(model.busy || passphrase.isEmpty)
+                    }.keyboardShortcut(.defaultAction)
+                        .disabled(model.busy || (mode.id == "create"
+                            ? name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (!passphrase.isEmpty && passphrase.count < 8)
+                            : passphrase.isEmpty))
                 }
             }.padding(25).frame(width: 420)
         }
@@ -216,5 +226,16 @@ private struct AccessView: View {
     private func begin(_ mode: Mode) {
         name = ""; passphrase = ""; code = ""; model.error = nil
         self.mode = mode
+    }
+
+    private func chooseStudent(_ profile: StudentProfile) {
+        model.error = nil
+        Task { await model.perform {
+            if try model.allowsPasswordlessAccess(for: profile.id) {
+                try await model.login(.student(profile.id), password: "")
+            } else {
+                begin(.student(profile))
+            }
+        } }
     }
 }

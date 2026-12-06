@@ -11,17 +11,21 @@ struct ParentWorkspace: View {
     private enum Page: String, CaseIterable {
         case students = "Students"
         case questionBank = "Question Bank"
+        case contestLibrary = "Contest Library"
         case data = "Data & Access"
     }
 
     var body: some View {
         VStack(spacing: 14) {
             Picker("Parent workspace section", selection: $page) {
-                ForEach(Page.allCases, id: \.self) { item in Text(item.rawValue).tag(item) }
-            }.pickerStyle(.segmented).labelsHidden().frame(width: 360)
+                ForEach(Page.allCases.filter { $0 != .contestLibrary || !model.archivedContests.isEmpty }, id: \.self) { item in
+                    Text(item.rawValue).tag(item)
+                }
+            }.pickerStyle(.segmented).labelsHidden().frame(width: model.archivedContests.isEmpty ? 360 : 490)
             switch page {
             case .students: ParentProfiles(model: model)
             case .questionBank: QuestionBankView(model: model)
+            case .contestLibrary: ContestLibraryView(model: model)
             case .data: DataRecoveryView(model: model)
             }
         }.padding(20)
@@ -60,7 +64,8 @@ private struct ParentProfiles: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Add a student").font(.title2.bold())
                 TextField("Name", text: $name)
-                SecureField("Student passphrase (at least 8 characters)", text: $credential)
+                SecureField("Student passphrase (optional)", text: $credential)
+                Text("Use at least eight characters or leave blank for one-click access.").foregroundStyle(.secondary)
                 HStack {
                     Button("Cancel", role: .cancel) { add = false }
                     Spacer()
@@ -70,7 +75,8 @@ private struct ParentProfiles: View {
                             add = false
                         } }
                     }.keyboardShortcut(.defaultAction)
-                        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty || credential.count < 8 || model.busy)
+                        .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                                  || (!credential.isEmpty && credential.count < 8) || model.busy)
                 }
             }.padding(24).frame(width: 435)
         }
@@ -117,16 +123,21 @@ private struct SettingsView: View {
                 Button("Save Settings") {
                     Task { await model.perform { try await model.updateProfile(initial, settings: initialSettings) } }
                 }.buttonStyle(.borderedProminent).disabled(model.busy)
-                Button("Reset Student Passphrase") { password = ""; reset = true }
+                Button("Change Student Sign-in") { password = ""; reset = true }
             }
         }.formStyle(.grouped)
             .sheet(isPresented: $reset) {
                 VStack(alignment: .leading, spacing: 13) {
-                    Text("Reset \(initial.name)’s passphrase").font(.headline)
+                    Text("Change \(initial.name)’s sign-in").font(.headline)
                     SecureField("New passphrase", text: $password)
+                    Text("With no passphrase, anyone using this Mac account can open this student’s profile.")
+                        .foregroundStyle(.secondary)
                     HStack {
                         Button("Cancel", role: .cancel) { reset = false }
-                        Button("Save") {
+                        Button("Allow One-click Sign-in") {
+                            Task { await model.perform { try model.resetStudentCredential(initial.id, password: ""); reset = false } }
+                        }.disabled(model.busy)
+                        Button("Save Passphrase") {
                             Task { await model.perform { try model.resetStudentCredential(initial.id, password: password); reset = false } }
                         }.disabled(password.count < 8 || model.busy)
                     }
