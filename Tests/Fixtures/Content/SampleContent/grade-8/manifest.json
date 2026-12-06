@@ -1,0 +1,1010 @@
+{
+  "schemaVersion": 1,
+  "folderID": "olympiadlab-original-samples-grade-8",
+  "title": "Original Grade 8 Practice",
+  "subjectID": "math",
+  "tests": [
+    {
+      "id": "sample-grade-8",
+      "revision": 1,
+      "folderID": "olympiadlab-original-samples-grade-8",
+      "title": "Sample Grade 8 Test",
+      "grades": [
+        8
+      ],
+      "problems": [
+        {
+          "id": "sample-g8-01",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-02",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-03",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-04",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-05",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-06",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-07",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-08",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-09",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-10",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-11",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-12",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-13",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-14",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-15",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-16",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-17",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-18",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-19",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-20",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-21",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-22",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-23",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-24",
+          "revision": 1
+        },
+        {
+          "id": "sample-g8-25",
+          "revision": 1
+        }
+      ],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use."
+    }
+  ],
+  "problems": [
+    {
+      "id": "sample-g8-01",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "What is the sum of the first 8 positive odd numbers?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "64"
+        ]
+      },
+      "topics": [
+        "arithmetic"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Write down the odd numbers and look for pairs with equal sums.",
+        "There are 8 terms and their average is 8."
+      ],
+      "solution": "There are 8 terms and their average is 8. Their sum is 64.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-02",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A tray has 9 rows with 12 oranges in each row. 6 oranges are removed. How many remain?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "102"
+        ]
+      },
+      "topics": [
+        "word-problems"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Multiply the number of rows by the oranges in each row before subtracting.",
+        "The tray starts with 9 × 12 = 108 oranges."
+      ],
+      "solution": "The tray starts with 9 × 12 = 108 oranges. After removing 6, 102 remain.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-03",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A rectangle is 9 units wide and 12 units long. What is its perimeter in units?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "42"
+        ]
+      },
+      "topics": [
+        "rectangles"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "There are two sides of each length.",
+        "Add 9 + 12 to get 21, then double to get 42."
+      ],
+      "solution": "Add 9 + 12 to get 21, then double to get 42.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-04",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A box holds 48 pencils. One third are blue and one sixth are red. How many are neither blue nor red?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "24"
+        ]
+      },
+      "topics": [
+        "fractions-decimals"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Find how many are in each of the two colors.",
+        "Blue accounts for 16 and red for 8."
+      ],
+      "solution": "Blue accounts for 16 and red for 8. Subtract their total 24 from 48 to get 24.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-05",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "Which whole number is divisible by 5?",
+      "options": [
+        {
+          "id": "a",
+          "text": "42"
+        },
+        {
+          "id": "b",
+          "text": "45"
+        },
+        {
+          "id": "c",
+          "text": "43"
+        },
+        {
+          "id": "d",
+          "text": "47"
+        }
+      ],
+      "rule": {
+        "kind": "singleChoice",
+        "accepted": [],
+        "correctChoiceID": "b"
+      },
+      "topics": [
+        "number-theory"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Look at the last digit of each number.",
+        "The only option ending in zero or five is 45."
+      ],
+      "solution": "The only option ending in zero or five is 45.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-06",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "The sequence 8, 15, 22, 29 increases by the same amount each time. What comes next?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "36"
+        ]
+      },
+      "topics": [
+        "patterns-sequences"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Subtract one term from the next to find the common difference.",
+        "The common difference is 7."
+      ],
+      "solution": "The common difference is 7. Add it to 29 to get 36.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-07",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A bag contains 9 blue and 12 green counters. Without looking, how many must you take to guarantee a blue counter?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "13"
+        ]
+      },
+      "topics": [
+        "logical-reasoning"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Imagine drawing every green counter first.",
+        "The first 12 could all be green."
+      ],
+      "solution": "The first 12 could all be green. The next one must be blue, so 13 are needed.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-08",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "Today is Monday. What day of the week is 62 days from today?",
+      "options": [
+        {
+          "id": "day-0",
+          "text": "Monday"
+        },
+        {
+          "id": "day-1",
+          "text": "Tuesday"
+        },
+        {
+          "id": "day-2",
+          "text": "Wednesday"
+        },
+        {
+          "id": "day-3",
+          "text": "Thursday"
+        },
+        {
+          "id": "day-4",
+          "text": "Friday"
+        },
+        {
+          "id": "day-5",
+          "text": "Saturday"
+        },
+        {
+          "id": "day-6",
+          "text": "Sunday"
+        }
+      ],
+      "rule": {
+        "kind": "singleChoice",
+        "accepted": [],
+        "correctChoiceID": "day-6"
+      },
+      "topics": [
+        "patterns-sequences"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Every seven days the weekday repeats.",
+        "Remove 8 full weeks."
+      ],
+      "solution": "Remove 8 full weeks. Move 6 days from Monday to Sunday.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-09",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "What is the mean of 8, 10, and 12?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "10"
+        ]
+      },
+      "topics": [
+        "arithmetic"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Add the values and divide by how many values there are.",
+        "The three values sum to 30."
+      ],
+      "solution": "The three values sum to 30. Dividing by three gives 10.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-10",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "There are 9 shirts, 12 hats, and 2 types of scarf. How many outfits use one of each?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "216"
+        ]
+      },
+      "topics": [
+        "counting-combinatorics"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "For each shirt, count all hat and scarf pairings.",
+        "Each of the 9 shirts pairs with 12 hats and 2 scarves."
+      ],
+      "solution": "Each of the 9 shirts pairs with 12 hats and 2 scarves. Multiply to get 216.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-11",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "Cover this rectangle with unit squares. How many unit squares are needed?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "72"
+        ]
+      },
+      "topics": [
+        "rectangles"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Count the rows and the squares in each row.",
+        "Multiply 8 rows by 9 squares per row to get 72."
+      ],
+      "solution": "Multiply 8 rows by 9 squares per row to get 72.",
+      "figures": [
+        {
+          "path": "assets/covered-grid.png",
+          "mediaType": "image/png",
+          "byteCount": 643,
+          "sha256": "e867f6197d7c4b51708668d66e2c62a53555dbe9cd22fa66c81a369ea92a3c14",
+          "alt": "A grid rectangle with 9 columns and 8 rows of unit squares."
+        }
+      ],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-12",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A shuttle carried these numbers of riders on three trips. How many riders did it carry altogether?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "42"
+        ]
+      },
+      "topics": [
+        "measurement"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "The table has a count for each of the three trips.",
+        "Add 9 + 12 + 21 to get 42."
+      ],
+      "solution": "Add 9 + 12 + 21 to get 42.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [
+        {
+          "kind": "table",
+          "rows": [
+            [
+              "Trip",
+              "Riders"
+            ],
+            [
+              "Morning",
+              "9"
+            ],
+            [
+              "Noon",
+              "12"
+            ],
+            [
+              "Afternoon",
+              "21"
+            ]
+          ]
+        }
+      ],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-13",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "Find the number x that makes the equation true.",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "8"
+        ]
+      },
+      "topics": [
+        "algebra"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Undo the addition first.",
+        "Subtract 6 from 70 to get 64."
+      ],
+      "solution": "Subtract 6 from 70 to get 64. Then divide by 8 to get 8.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [
+        {
+          "kind": "math",
+          "text": "<math><mi>x</mi><mo>×</mo><mn>8</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>70</mn></math>",
+          "accessibilityLabel": "x times 8 plus 6 equals 70"
+        }
+      ],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-14",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "There are 10 students. How many distinct pairs of students are possible?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "45"
+        ]
+      },
+      "topics": [
+        "counting-combinatorics"
+      ],
+      "difficulty": 3,
+      "hints": [
+        "If you choose a first and second student, each pair is counted twice.",
+        "There are 10 × 9 ordered choices."
+      ],
+      "solution": "There are 10 × 9 ordered choices. Divide by two for 45 pairs.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-15",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A spinner has 21 equal sections, with 9 shaded. What fraction gives the chance of landing in a shaded section?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "3/7"
+        ]
+      },
+      "topics": [
+        "probability"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Compare the number of shaded sections with the total.",
+        "There are 9 shaded sections out of 21, so the chance is 3/7."
+      ],
+      "solution": "There are 9 shaded sections out of 21, so the chance is 3/7.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-16",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A 16 by 24 rectangle must be tiled using identical whole-unit squares. What is the largest possible side length for a tile?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "8"
+        ]
+      },
+      "topics": [
+        "number-theory"
+      ],
+      "difficulty": 3,
+      "hints": [
+        "The side length must be a common divisor of both lengths.",
+        "The largest shared divisor of 16 and 24 is 8."
+      ],
+      "solution": "The largest shared divisor of 16 and 24 is 8.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-17",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A reader starts with 32 pages to read. They read half on Monday and then half of the remaining pages on Tuesday. How many pages remain?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "8"
+        ]
+      },
+      "topics": [
+        "fractions-decimals"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "The second half is taken from a smaller number than the first.",
+        "After Monday 16 pages remain."
+      ],
+      "solution": "After Monday 16 pages remain. After Tuesday half of those remain, which is 8.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-18",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A box completely filled with unit cubes is 8 cubes long, 9 wide, and 2 tall. How many cubes are in the box?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "144"
+        ]
+      },
+      "topics": [
+        "measurement"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Count the cubes in one layer first.",
+        "One layer has 8 × 9 = 72 cubes."
+      ],
+      "solution": "One layer has 8 × 9 = 72 cubes. Two layers have 144.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-19",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "A display starts at 8. Each of three button presses doubles the displayed number. What is the final number?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "64"
+        ]
+      },
+      "topics": [
+        "patterns-sequences"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Double the result from the preceding press each time.",
+        "The successive values are 16, 32, and 64."
+      ],
+      "solution": "The successive values are 16, 32, and 64.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-20",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "My two-digit number has a tens digit of 7. The digits add to 13. What is my number?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "76"
+        ]
+      },
+      "topics": [
+        "logical-reasoning"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Subtract the tens digit from the digit sum.",
+        "The units digit is 13 − 7 = 6."
+      ],
+      "solution": "The units digit is 13 − 7 = 6. The number is 76.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-21",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "Which grid rectangle has the greatest area?",
+      "options": [
+        {
+          "id": "shape-1",
+          "text": "",
+          "figure": {
+            "path": "assets/choice-1.png",
+            "mediaType": "image/png",
+            "byteCount": 211,
+            "sha256": "a0c567a1d926edc1a688406157e8498b1886136bcf894fec8fc479e361851759",
+            "alt": "Rectangle 1, 2 columns and 8 rows of unit squares."
+          }
+        },
+        {
+          "id": "shape-2",
+          "text": "",
+          "figure": {
+            "path": "assets/choice-2.png",
+            "mediaType": "image/png",
+            "byteCount": 277,
+            "sha256": "45e6a85431845b70fa788e15abe2ee9ba119629fa4000beffaa43855fec1ca4b",
+            "alt": "Rectangle 2, 3 columns and 9 rows of unit squares."
+          }
+        },
+        {
+          "id": "shape-3",
+          "text": "",
+          "figure": {
+            "path": "assets/choice-3.png",
+            "mediaType": "image/png",
+            "byteCount": 182,
+            "sha256": "e9e9be1ba9ddd50540c14df609b886e23d2ea10c9ea6e4672cd5f93d35131ac6",
+            "alt": "Rectangle 3, 1 columns and 11 rows of unit squares."
+          }
+        }
+      ],
+      "rule": {
+        "kind": "singleChoice",
+        "accepted": [],
+        "correctChoiceID": "shape-2"
+      },
+      "topics": [
+        "rectangles"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Multiply the rows and columns for each choice.",
+        "The areas are 16, 27, and 11 square units."
+      ],
+      "solution": "The areas are 16, 27, and 11 square units. The second is largest.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-22",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "What is the value of this expression?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "64"
+        ]
+      },
+      "topics": [
+        "number-theory"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Squaring a number means multiplying it by itself.",
+        "8 × 8 = 64."
+      ],
+      "solution": "8 × 8 = 64.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [
+        {
+          "kind": "math",
+          "text": "<math><msup><mn>8</mn><mn>2</mn></msup></math>",
+          "accessibilityLabel": "8 squared"
+        }
+      ],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-23",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "Which non-negative number times itself equals the number under the square root?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "8"
+        ]
+      },
+      "topics": [
+        "number-theory"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Try multiplying consecutive whole numbers by themselves.",
+        "8 squared is 64, so the square root is 8."
+      ],
+      "solution": "8 squared is 64, so the square root is 8.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [
+        {
+          "kind": "math",
+          "text": "<math><msqrt><mn>64</mn></msqrt></math>",
+          "accessibilityLabel": "square root of 64"
+        }
+      ],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-24",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "Put 87 beads into as many complete groups of 10 as possible. How many beads are left over?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "7"
+        ]
+      },
+      "topics": [
+        "arithmetic"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Find the largest multiple of the group size that does not exceed the total.",
+        "The complete groups use 10 × 8 = 80 beads."
+      ],
+      "solution": "The complete groups use 10 × 8 = 80 beads. Subtract to leave 7.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    },
+    {
+      "id": "sample-g8-25",
+      "revision": 1,
+      "grades": [
+        8
+      ],
+      "statement": "How many minutes did the activity last?",
+      "options": [],
+      "rule": {
+        "kind": "numeric",
+        "accepted": [
+          "75"
+        ]
+      },
+      "topics": [
+        "measurement"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Count up to the end time, crossing the hour if needed.",
+        "The start is 510 minutes after midnight and the end is 585."
+      ],
+      "solution": "The start is 510 minutes after midnight and the end is 585. The difference is 75 minutes.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [
+        {
+          "kind": "list",
+          "items": [
+            "Start: 8:30 a.m.",
+            "End: 9:45 a.m."
+          ]
+        }
+      ],
+      "solutionBlocks": []
+    }
+  ],
+  "topics": [
+    {
+      "id": "arithmetic",
+      "label": "Arithmetic"
+    },
+    {
+      "id": "number-theory",
+      "label": "Number Theory"
+    },
+    {
+      "id": "algebra",
+      "label": "Algebra"
+    },
+    {
+      "id": "geometry",
+      "label": "Geometry"
+    },
+    {
+      "id": "measurement",
+      "label": "Measurement"
+    },
+    {
+      "id": "fractions-decimals",
+      "label": "Fractions and Decimals"
+    },
+    {
+      "id": "ratios-proportions",
+      "label": "Ratios and Proportions"
+    },
+    {
+      "id": "counting-combinatorics",
+      "label": "Counting and Combinatorics"
+    },
+    {
+      "id": "probability",
+      "label": "Probability"
+    },
+    {
+      "id": "logical-reasoning",
+      "label": "Logical Reasoning"
+    },
+    {
+      "id": "patterns-sequences",
+      "label": "Patterns and Sequences"
+    },
+    {
+      "id": "word-problems",
+      "label": "Mathematical Word Problems"
+    },
+    {
+      "id": "rectangles",
+      "label": "Rectangles",
+      "parentID": "geometry"
+    }
+  ]
+}

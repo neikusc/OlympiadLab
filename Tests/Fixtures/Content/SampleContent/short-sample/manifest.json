@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "folderID": "olympiadlab-original-short-sample",
+  "title": "Short Grade 5 Sample",
+  "subjectID": "math",
+  "tests": [
+    {
+      "id": "sample-short-test",
+      "revision": 1,
+      "folderID": "olympiadlab-original-short-sample",
+      "title": "Short Sample Test",
+      "grades": [
+        5
+      ],
+      "problems": [
+        {
+          "id": "sample-short-01",
+          "revision": 1
+        }
+      ],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use."
+    }
+  ],
+  "problems": [
+    {
+      "id": "sample-short-01",
+      "revision": 1,
+      "grades": [
+        5
+      ],
+      "statement": "Which whole number is divisible by 5?",
+      "options": [
+        {
+          "id": "a",
+          "text": "27"
+        },
+        {
+          "id": "b",
+          "text": "30"
+        },
+        {
+          "id": "c",
+          "text": "28"
+        },
+        {
+          "id": "d",
+          "text": "32"
+        }
+      ],
+      "rule": {
+        "kind": "singleChoice",
+        "accepted": [],
+        "correctChoiceID": "b"
+      },
+      "topics": [
+        "number-theory"
+      ],
+      "difficulty": 2,
+      "hints": [
+        "Look at the last digit of each number.",
+        "The only option ending in zero or five is 30."
+      ],
+      "solution": "The only option ending in zero or five is 30.",
+      "figures": [],
+      "provenance": "Original OlympiadLab development sample. Local educational use. Requires review before official use.",
+      "blocks": [],
+      "solutionBlocks": []
+    }
+  ],
+  "topics": [
+    {
+      "id": "arithmetic",
+      "label": "Arithmetic"
+    },
+    {
+      "id": "number-theory",
+      "label": "Number Theory"
+    },
+    {
+      "id": "algebra",
+      "label": "Algebra"
+    },
+    {
+      "id": "geometry",
+      "label": "Geometry"
+    },
+    {
+      "id": "measurement",
+      "label": "Measurement"
+    },
+    {
+      "id": "fractions-decimals",
+      "label": "Fractions and Decimals"
+    },
+    {
+      "id": "ratios-proportions",
+      "label": "Ratios and Proportions"
+    },
+    {
+      "id": "counting-combinatorics",
+      "label": "Counting and Combinatorics"
+    },
+    {
+      "id": "probability",
+      "label": "Probability"
+    },
+    {
+      "id": "logical-reasoning",
+      "label": "Logical Reasoning"
+    },
+    {
+      "id": "patterns-sequences",
+      "label": "Patterns and Sequences"
+    },
+    {
+      "id": "word-problems",
+      "label": "Mathematical Word Problems"
+    },
+    {
+      "id": "rectangles",
+      "label": "Rectangles",
+      "parentID": "geometry"
+    }
+  ]
+}
