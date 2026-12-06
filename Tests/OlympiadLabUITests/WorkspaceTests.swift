@@ -83,14 +83,15 @@ final class WorkspaceTests: XCTestCase {
         let library = app.buttons["Contest Library"]
         try XCTSkipUnless(library.exists, "Run against a build with the local contest archive embedded.")
         library.click()
-        XCTAssertTrue(app.staticTexts["Beaver Computing Challenge 2026"].waitForExistence(timeout: 8))
+        let beaver = app.buttons["contest-cemc-bcc-grade-5-6-2026"]
+        XCTAssertTrue(beaver.waitForExistence(timeout: 8))
         let filter = app.popUpButtons["contest-subject-filter"]
         XCTAssertTrue(filter.exists)
         filter.click()
         app.menuItems["Mathematics"].click()
-        let kangaroo = app.staticTexts["Math Kangaroo USA 2025"]
+        let kangaroo = app.buttons["contest-math-kangaroo-usa-grade-5-6-2025"]
         XCTAssertTrue(kangaroo.waitForExistence(timeout: 8))
-        XCTAssertFalse(app.staticTexts["Beaver Computing Challenge 2026"].exists)
+        XCTAssertFalse(beaver.exists)
         kangaroo.click()
         XCTAssertTrue(app.staticTexts["Practice booklet · Ungraded"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["Solutions"].exists)

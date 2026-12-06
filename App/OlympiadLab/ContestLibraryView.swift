@@ -51,13 +51,28 @@ struct ContestLibraryView: View {
                         Text("All subjects").tag(nil as String?)
                         ForEach(subjects, id: \.self) { Text($0).tag(Optional($0)) }
                     }.accessibilityIdentifier("contest-subject-filter")
-                    List(visibleContests, selection: $selectedID) { contest in
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text("\(contest.title) \(contest.year)")
-                            Text("\(model.subject(for: contest)) · Grades \(contest.grades)")
-                                .font(.caption).foregroundStyle(.secondary)
-                        }.tag(contest.id)
-                    }.listStyle(.sidebar)
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 4) {
+                            ForEach(visibleContests) { contest in
+                                Button { selectedID = contest.id } label: {
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("\(contest.title) \(contest.year)")
+                                        Text("\(model.subject(for: contest)) · Grades \(contest.grades)")
+                                            .font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(8)
+                                    .contentShape(Rectangle())
+                                    .background {
+                                        if selectedID == contest.id { RoundedRectangle(cornerRadius: 7).fill(.selection) }
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("contest-\(contest.id)")
+                                .accessibilityAddTraits(selectedID == contest.id ? .isSelected : [])
+                            }
+                        }
+                    }
                 }.padding(16).frame(width: 295)
                 Divider()
                 if let contest = visibleContests.first(where: { $0.id == selectedID }) {
