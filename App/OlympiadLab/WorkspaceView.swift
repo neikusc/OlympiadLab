@@ -84,7 +84,7 @@ struct WorkspaceView: View {
                         page = review ? .review : .test
                     }, start: {
                         Task { await model.perform { attemptID = try await model.start(); page = .test } }
-                    })
+                    }, openContests: { page = .contests })
                 case .contests:
                     ContestLibraryView(model: model)
                 case .test:

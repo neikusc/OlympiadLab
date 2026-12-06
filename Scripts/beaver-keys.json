@@ -1,0 +1,192 @@
+{
+  "2017": {
+    "problemsSHA256": "ae952eb4be5282098128eec98eed55bde543ed0672839c6f119c06501dd716c2",
+    "solutionsSHA256": "54879401ae467f89c85a4c4351e25e439f5c363302b9ea5911232a4037b66924",
+    "questionPages": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "answers": "CDBCBBDDBADC"
+  },
+  "2018": {
+    "problemsSHA256": "6aa3a73e48562e6a4fde337f3d7741ac830adde531045d2d2232754f4bd9607d",
+    "solutionsSHA256": "9c22b2b7580a6bb0c031542e63f922c8603ddfa9bdf8fad4bb4b00b8cbbd5f59",
+    "questionPages": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "answers": "CBCCDACBCCCD"
+  },
+  "2019": {
+    "problemsSHA256": "c2300e627261f81e94e39d2e40cd7b61dfaee7ddb159729351f7547ad8ce242c",
+    "solutionsSHA256": "389b8a8e801a037566eea0745f194d68fa88b6210009044f18d39213a4ccdead",
+    "questionPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "answers": "ADCBDCACDACD"
+  },
+  "2020": {
+    "problemsSHA256": "cebd7d967392d40b1b8e609e9465756247e965c13185a5fccdf52893c11c1fce",
+    "solutionsSHA256": "03f85c6dccdb147ee8858906af19aafe0f8e29ede614e089a4248cd1bf23c77e",
+    "questionPages": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      13,
+      14,
+      15,
+      16
+    ],
+    "answers": "DAABCACDCBCB"
+  },
+  "2021": {
+    "problemsSHA256": "46c6f9ed9c49863e22f53d87205991060fe98dfe707de63b24075216891b91d8",
+    "solutionsSHA256": "9b8bf1ae01e421f714e87c31c3b5fb4dc14727119b71f884a8568e59788d9475",
+    "questionPages": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "answers": "DBABACCDDBCB"
+  },
+  "2022": {
+    "problemsSHA256": "c1644fc4a528c41bbcd827507f698f9921f4747bb27460ce2e4a10faca12688b",
+    "solutionsSHA256": "336acd5f1771e3d2bf46ee74622f8c6ad5bc3d782050245497f118f615f28c72",
+    "questionPages": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "answers": "DCDBAABCBDDC"
+  },
+  "2023": {
+    "problemsSHA256": "484fff96f272823fb76b12572ff7332abad9ace999e2b3d7c14400d1607a9dae",
+    "solutionsSHA256": "4d9f001a5ea3dec38bd8974249599f1030e7bae75cd61c148803254b1808ad9b",
+    "questionPages": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "answers": "ADACBDDCDCBD"
+  },
+  "2024": {
+    "problemsSHA256": "63e03ca53c947e41621203246b98adc67fd406193bea500e13eeb84059844625",
+    "solutionsSHA256": "7588cccb9df482b4c94899fd6b2c9f942e2d88d8de99b4b57e2644a720c8fb7e",
+    "questionPages": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "answers": "CBABDBDADCCC"
+  },
+  "2025": {
+    "problemsSHA256": "0feed370bea44c062134a0d449b101d4b8624a177e1d77770ca9f40b031fd817",
+    "solutionsSHA256": "81b0c96d3dd41dbd5bc277e587d7e4df946250b1fad6cf5adbe852e75ae8ceba",
+    "questionPages": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "answers": "DBBBCDCACADB"
+  },
+  "2026": {
+    "problemsSHA256": "ae0b7c0d6483ee8d9f9953a038acec4c68b0705b7530c39ea935da1f48012a34",
+    "solutionsSHA256": "ac3129f8ea3b0c0151f71c1440910350bec2c645b65e5b6373995705280d55ca",
+    "questionPages": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "answers": "BDCCDADBABCC"
+  }
+}

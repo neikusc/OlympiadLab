@@ -1,6 +1,7 @@
 """Index the personal contest PDF archive and preserve the original booklets."""
 
 import json
+import hashlib
 import re
 import shutil
 import sys
@@ -12,11 +13,40 @@ SERIES = {
     "math-kangaroo-usa-grade-5-6": ("Math Kangaroo USA", "Mathematics", "5–6"),
 }
 
+BEAVER_KEYS = json.loads(Path(__file__).with_name("beaver-keys.json").read_text(encoding="utf-8"))
+
 
 def check_pdf(path):
     with path.open("rb") as source:
         if source.read(5) != b"%PDF-":
             raise ValueError(f"Invalid PDF: {path}")
+
+
+def digest(path):
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+def answer_sheet(series, year, paper, solutions, paper_digest):
+    if series == "cemc-bcc-grade-5-6" and year in BEAVER_KEYS:
+        key = BEAVER_KEYS[year]
+        if paper_digest != key["problemsSHA256"] or not solutions.is_file() or digest(solutions) != key["solutionsSHA256"]:
+            raise ValueError(f"The checked booklet or solution key has changed: {paper.parent}")
+        return {"choices": list("ABCD"), "questionPages": key["questionPages"], "answerKey": list(key["answers"])}
+
+    metadata = paper.with_name("contest.json")
+    if metadata.is_file():
+        data = json.loads(metadata.read_text(encoding="utf-8"))
+        if data.get("source", {}).get("sha256") != paper_digest:
+            raise ValueError(f"The question metadata does not match {paper}")
+        questions = data["questions"]
+        options = [choice["id"] for choice in questions[0]["choices"]] if questions else []
+        if (not options or [question["number"] for question in questions] != list(range(1, len(questions) + 1))
+                or any([choice["id"] for choice in question["choices"]] != options or question["source_page"] < 1
+                       for question in questions)):
+            raise ValueError(f"Inconsistent answer sheet in {metadata}")
+        return {"choices": options, "questionPages": [question["source_page"] - 1 for question in questions]}
+    return {}
 
 
 def stage(source, destination):
@@ -45,9 +75,11 @@ def stage(source, destination):
         for source_readme, name in [(series / "README.md", "series-source.md"), (folder / "README.md", "contest-source.md")]:
             if source_readme.is_file():
                 shutil.copyfile(source_readme, target / name)
+        paper_digest = digest(paper)
         contests.append({
             "id": contest_id, "title": title, "subject": subject, "year": int(folder.name),
-            "grades": grades, "hasSolutions": solutions.is_file(),
+            "grades": grades, "hasSolutions": solutions.is_file(), "documentDigest": paper_digest,
+            **answer_sheet(series.name, folder.name, paper, solutions, paper_digest),
         })
     contests.sort(key=lambda contest: (contest["subject"], contest["title"], -contest["year"]))
     (destination / "index.json").write_text(json.dumps(contests, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

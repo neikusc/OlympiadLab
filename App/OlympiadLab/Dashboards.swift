@@ -7,6 +7,7 @@ struct StudentDashboard: View {
     let owner: UUID
     let open: (UUID, Bool) -> Void
     let start: () -> Void
+    let openContests: () -> Void
 
     private var history: [OfficialAttempt] { model.attempts(owner) }
     private var unfinished: OfficialAttempt? { history.first(where: { $0.phase.isUnfinished }) }
@@ -20,6 +21,11 @@ struct StudentDashboard: View {
                     Text("Hello, \(profile?.name ?? "student")").font(.system(size: 36, weight: .semibold, design: .serif))
                     if let grade = profile?.grade {
                         Text("Grade \(grade)").foregroundStyle(.secondary)
+                    }
+                    if !model.archivedContests.isEmpty {
+                        Button("Choose a Bundled Contest", systemImage: "books.vertical", action: openContests)
+                            .buttonStyle(.borderedProminent)
+                        Text("Bundled contests are ready to start.").foregroundStyle(.secondary)
                     }
                     if let unfinished {
                         Button(unfinished.phase == .paused ? "Open Paused Test" : "Continue Test", systemImage: "play.fill") {
@@ -60,7 +66,16 @@ struct StudentDashboard: View {
                 }
                 Divider()
                 Text("Recent tests").font(.title2.bold())
-                if history.isEmpty { Text("Your tests will appear here.").foregroundStyle(.secondary) }
+                let contestHistory = model.contestAttempts(for: owner).prefix(6)
+                if history.isEmpty && contestHistory.isEmpty { Text("Your tests will appear here.").foregroundStyle(.secondary) }
+                ForEach(contestHistory) { contest in
+                    VStack(alignment: .leading) {
+                        Text(contest.title).font(.headline)
+                        Text(contest.correctCount.map { "\($0) of \(contest.questionCount) correct" }
+                             ?? (contest.submittedAt == nil ? "In progress · \(contest.answers.count) answered" : "Submitted · Ungraded"))
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 ForEach(history.filter { !$0.phase.isUnfinished }.prefix(12)) { attempt in
                     HStack {
                         VStack(alignment: .leading) {

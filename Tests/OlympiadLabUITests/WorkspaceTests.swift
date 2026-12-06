@@ -85,6 +85,17 @@ final class WorkspaceTests: XCTestCase {
         library.click()
         let beaver = app.buttons["contest-cemc-bcc-grade-5-6-2026"]
         XCTAssertTrue(beaver.waitForExistence(timeout: 8))
+        beaver.click()
+        XCTAssertTrue(app.staticTexts["Available · Automatically scored"].waitForExistence(timeout: 8))
+        app.buttons["start-bundled-contest"].click()
+        let verifiedChoice = app.buttons["contest-answer-B"]
+        XCTAssertTrue(verifiedChoice.waitForExistence(timeout: 8))
+        verifiedChoice.click()
+        XCTAssertTrue(app.staticTexts["1 answered"].waitForExistence(timeout: 8))
+        app.buttons["Submit Contest"].click()
+        app.buttons["Submit Answers"].click()
+        let scored = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "1 of 12 correct")).firstMatch
+        XCTAssertTrue(scored.waitForExistence(timeout: 8))
         let filter = app.popUpButtons["contest-subject-filter"]
         XCTAssertTrue(filter.exists)
         filter.click()
@@ -93,7 +104,16 @@ final class WorkspaceTests: XCTestCase {
         XCTAssertTrue(kangaroo.waitForExistence(timeout: 8))
         XCTAssertFalse(beaver.exists)
         kangaroo.click()
-        XCTAssertTrue(app.staticTexts["Practice booklet · Ungraded"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Available · Ungraded"].waitForExistence(timeout: 8))
+        app.buttons["start-bundled-contest"].click()
+        let choice = app.buttons["contest-answer-E"]
+        XCTAssertTrue(choice.waitForExistence(timeout: 8))
+        choice.click()
+        XCTAssertTrue(app.staticTexts["1 answered"].waitForExistence(timeout: 8))
+        app.buttons["Submit Contest"].click()
+        app.buttons["Submit Answers"].click()
+        let result = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "Submitted · No answer key")).firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["Solutions"].exists)
     }
 

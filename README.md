@@ -26,7 +26,7 @@ In Finder, copy `DerivedData/Build/Products/Release/OlympiadLab.app` to Applicat
 
 Run `bash Scripts/package-local.sh` from the repository root to create `dist/OlympiadLab-AppleSilicon-Personal.zip`. Unzip it and copy the app to Applications. The app opens the embedded booklets from **Contest Library** without needing the original `output` folder. The packaging command discovers all `problems.pdf` files below `output` and includes matching `solutions.pdf` files when available. Original PDF pages contain their figures and source credits. The Math Kangaroo copy is marked for purchaser’s use, so keep this build for personal use.
 
-The library classifies Beaver Computing Challenge as **Computing** and Math Kangaroo as **Mathematics**. Parents can change individual labels in **Contest Library**. Labels are saved with learning data. The PDF library is for ungraded practice. Official timed and graded tests use the validated, approved question bank.
+From the student dashboard select **Choose a Bundled Contest**, choose a booklet, then select **Start Contest**. The packaged contents are ready to use immediately without parent review. The app saves an answer sheet per student. Beaver Computing Challenge is listed under **Computing** and scored using the matching publisher solution booklet. Math Kangaroo is listed under **Mathematics** and saves submitted answers without a score because the purchaser copy has no key. These are untimed contest attempts and do not use official daily test quotas or award official badges. The separate official question bank still requires review for manual imports. Parents can change contest subjects in **Contest Library**.
 
 ## Set up a student and add content
 

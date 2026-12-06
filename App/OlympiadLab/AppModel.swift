@@ -14,6 +14,7 @@ struct ApplicationState: Codable, Sendable {
     var protectedSetup = false
     var mutationSequence: UInt64?
     var archivedContestSubjects: [String: String]?
+    var archivedContestAttempts: [ContestAttempt]?
 }
 
 @MainActor @Observable
@@ -63,6 +64,49 @@ final class AppModel {
 
     func subject(for contest: ArchivedContest) -> String {
         state.archivedContestSubjects?[contest.id] ?? contest.subject
+    }
+
+    func contestAttempts(for student: UUID) -> [ContestAttempt] {
+        guard role?.permits(profileID: student) == true else { return [] }
+        return (state.archivedContestAttempts ?? []).filter { $0.profileID == student }.sorted { $0.startedAt > $1.startedAt }
+    }
+
+    func startContest(_ contest: ArchivedContest) async throws -> UUID {
+        guard let student = studentID, let sheet = contest.sheet else { throw AppAccessError.denied }
+        return try await update { [clock] state in
+            var attempts = state.archivedContestAttempts ?? []
+            if let active = attempts.first(where: {
+                $0.profileID == student && $0.contestID == contest.id && $0.documentDigest == sheet.digest && $0.submittedAt == nil
+            }) { return active.id }
+            let attempt = try ContestAttempt(profileID: student, contestID: contest.id, title: "\(contest.title) \(contest.year)",
+                                             documentDigest: sheet.digest, questionCount: sheet.pages.count,
+                                             choices: sheet.choices, startedAt: clock())
+            attempts.append(attempt)
+            state.archivedContestAttempts = attempts
+            return attempt.id
+        }
+    }
+
+    private func updateContest(_ id: UUID, _ change: @Sendable (inout ContestAttempt) throws -> Void) async throws {
+        guard let student = studentID else { throw AppAccessError.denied }
+        try await update { state in
+            guard var attempts = state.archivedContestAttempts,
+                  let index = attempts.firstIndex(where: { $0.id == id && $0.profileID == student }) else { throw AppAccessError.denied }
+            try change(&attempts[index])
+            state.archivedContestAttempts = attempts
+        }
+    }
+
+    func selectContestAnswer(_ answer: String?, question: Int, attempt: UUID) async throws {
+        try await updateContest(attempt) { try $0.select(answer, at: question) }
+    }
+
+    func submitContest(_ id: UUID, contest: ArchivedContest) async throws {
+        guard let sheet = contest.sheet else { throw AppAccessError.unavailable }
+        try await updateContest(id) { [clock] attempt in
+            guard attempt.contestID == contest.id, attempt.documentDigest == sheet.digest else { throw AppAccessError.denied }
+            try attempt.submit(key: sheet.answerKey, at: clock())
+        }
     }
 
     func setSubject(_ value: String, for contest: ArchivedContest) async throws {
@@ -379,6 +423,10 @@ final class AppModel {
             guard state.protectedSetup else { throw AppAccessError.unavailable }
             try state.learning.validate()
             try state.catalog.validate()
+            for attempt in state.archivedContestAttempts ?? [] {
+                guard state.learning.profiles.contains(where: { $0.id == attempt.profileID }) else { throw AppAccessError.unavailable }
+                try attempt.validate()
+            }
             let references = state.catalog.problems.flatMap(Self.assetsReferenced)
                + state.learning.attempts.flatMap { $0.problems.flatMap(Self.assetsReferenced) }
             for ref in references {
