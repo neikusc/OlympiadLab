@@ -1,0 +1,3 @@
+# Compatibility baseline
+
+OlympiadLab 1.0 establishes schema 1 and bundle identifier `org.olympiadlab.mac`. There is no prior production build, database, or signing identity. Store migration tests exercise synthetic prior data. Release qualification must capture a representative 1.0 database and the matching content, using an isolated account and synthetic profiles. Future releases must rehearse replacement of every supported prior signed version with that version’s real format and compare the durable record set and historical assets. Preserve the production bundle and signing identity. Development and regression runs use isolated stores.
