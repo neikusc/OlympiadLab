@@ -42,11 +42,12 @@ struct WorkspaceView: View {
     private func workspace(_ role: LearningRole) -> some View {
         VStack(spacing: 0) {
             HStack {
-                Label("OlympiadLab", systemImage: "function").font(.headline)
+                Label("OlympiadLab", systemImage: "function")
+                    .font(model.studentID == nil ? .headline : StudentReadingStyle.font(17, weight: .bold))
                 Spacer()
                 if case let .student(id) = role {
                     if let profile = model.profiles.first(where: { $0.id == id }) {
-                        Text(profile.name).foregroundStyle(.secondary)
+                        Text(profile.name).foregroundStyle(.secondary).lineLimit(1)
                     }
                     Button("Dashboard", systemImage: "house") { page = .home }
                     if !model.archivedContests.isEmpty {
@@ -64,6 +65,7 @@ struct WorkspaceView: View {
                 Button("Lock", systemImage: "lock") { Task { await model.lock() } }
                     .disabled(model.busy)
             }
+            .controlSize(model.studentID == nil ? .regular : .large)
             .padding(.horizontal, 24).padding(.vertical, 14)
             Divider()
             if let notice = model.notice {
@@ -103,7 +105,7 @@ struct WorkspaceView: View {
             case .developer:
                 DeveloperWorkspace(model: model)
             }
-        }
+        }.tint(model.studentID == nil ? .accentColor : StudentReadingStyle.accent)
     }
 }
 

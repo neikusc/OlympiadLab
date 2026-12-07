@@ -98,7 +98,7 @@ struct ContestLibraryView: View {
         } else {
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Contest Library").font(.title2.bold())
+                    Text("Contest Library").font(StudentReadingStyle.font(24, weight: .bold))
                     Picker("Subject", selection: $subject) {
                         Text("All subjects").tag(nil as String?)
                         ForEach(subjects, id: \.self) { Text($0).tag(Optional($0)) }
@@ -108,15 +108,17 @@ struct ContestLibraryView: View {
                             ForEach(visibleContests) { contest in
                                 Button { selectedID = contest.id } label: {
                                     VStack(alignment: .leading, spacing: 3) {
-                                        Text(contest.displayTitle)
+                                        Text(contest.displayTitle).font(StudentReadingStyle.font(16, weight: .semibold))
                                         Text("\(model.subject(for: contest)) · Grades \(contest.grades)")
-                                            .font(.caption).foregroundStyle(.secondary)
+                                            .font(StudentReadingStyle.font(14)).foregroundStyle(.secondary)
                                     }
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding(8)
                                     .contentShape(Rectangle())
                                     .background {
-                                        if selectedID == contest.id { RoundedRectangle(cornerRadius: 7).fill(.selection) }
+                                        if selectedID == contest.id {
+                                            RoundedRectangle(cornerRadius: 11).fill(StudentReadingStyle.accent.opacity(0.14))
+                                        }
                                     }
                                 }
                                 .buttonStyle(.plain)
@@ -125,14 +127,14 @@ struct ContestLibraryView: View {
                             }
                         }
                     }
-                }.padding(16).frame(width: 295)
+                }.padding(16).frame(width: 270)
                 Divider()
                 if let contest = visibleContests.first(where: { $0.id == selectedID }) {
                     let matching = studentAttempts.filter { $0.contestID == contest.id && $0.documentDigest == contest.documentDigest }
                     let displayed = matching.first(where: { $0.id == attemptID })
                     let inProgress = displayed.map { $0.submittedAt == nil } ?? false
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(contest.displayTitle).font(.headline)
+                        Text(contest.displayTitle).font(StudentReadingStyle.font(20, weight: .bold))
                         if let sheet = contest.sheet {
                             HStack {
                                 if !inProgress {
@@ -210,7 +212,7 @@ struct ContestLibraryView: View {
                     ForEach(0..<attempt.questionCount, id: \.self) { index in
                         Text("\(index + 1) of \(attempt.questionCount)").tag(index)
                     }
-                }.fixedSize()
+                }.fixedSize().accessibilityIdentifier("contest-question-picker")
                 Button("Next Question", systemImage: "chevron.right") { question += 1 }.disabled(question + 1 == attempt.questionCount)
                     .labelStyle(.iconOnly).accessibilityIdentifier("contest-next-question")
                 if showLetterChoices {
@@ -240,7 +242,8 @@ struct ContestLibraryView: View {
             VStack(alignment: .leading, spacing: 20) {
                 if let statement = problem.statement {
                     Text(verbatim: statement)
-                        .font(.system(size: 24 * zoom)).lineSpacing(5)
+                        .font(StudentReadingStyle.font(StudentReadingStyle.problemSize * zoom, weight: .medium))
+                        .lineSpacing(8)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("contest-question-statement")
                 }
@@ -269,16 +272,15 @@ struct ContestLibraryView: View {
                                         Text(verbatim: title).fixedSize(horizontal: false, vertical: true)
                                     }
                                     if let figure = option.figure, let image = figure.image(in: directory) {
-                                        Image(nsImage: image).resizable().scaledToFit()
-                                            .frame(maxWidth: 180 * zoom, maxHeight: 120 * zoom)
+                                        ReadableFigureImage(image: image, maxWidth: 190, maxHeight: 135)
                                             .accessibilityLabel(Text(verbatim: figure.alt))
                                     }
                                     Spacer(minLength: 0)
                                 }
-                                .font(.system(size: 22 * zoom)).padding(12)
+                                .font(StudentReadingStyle.font(StudentReadingStyle.answerSize * zoom)).padding(13)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .background(selected ? Color.accentColor.opacity(0.17) : Color.secondary.opacity(0.08),
-                                            in: RoundedRectangle(cornerRadius: 8))
+                                        in: RoundedRectangle(cornerRadius: 12))
                                 .contentShape(Rectangle())
                             }.buttonStyle(.plain).disabled(model.busy)
                                 .accessibilityAddTraits(selected ? .isSelected : [])
@@ -320,7 +322,7 @@ private struct ContestNumericAnswerInput: View {
             if previous.last?.correct != true {
                 HStack {
                     TextField("Your answer", text: $answer).textFieldStyle(.roundedBorder)
-                        .font(.system(size: 22 * zoom)).frame(maxWidth: 300)
+                        .font(StudentReadingStyle.font(StudentReadingStyle.answerSize * zoom)).frame(maxWidth: 300)
                         .disabled(!canSubmit).onSubmit { submit() }
                         .accessibilityIdentifier("contest-written-answer")
                     Button("Submit Answer", action: submit).buttonStyle(.borderedProminent)
@@ -361,16 +363,16 @@ private struct ContestQuestionFigure: View {
     var body: some View {
         if let image = figure.image(in: directory) {
             Button { enlarged = true } label: {
-                Image(nsImage: image).resizable().scaledToFit()
-                    .frame(maxWidth: artwork ? .infinity : 630, alignment: .leading)
+                ReadableFigureImage(image: image, maxWidth: artwork ? 760 : 480, maxHeight: artwork ? 900 : 310)
             }.buttonStyle(.plain)
+                .accessibilityIdentifier("contest-figure-\(figure.file)")
                 .accessibilityLabel(Text(verbatim: figure.alt))
                 .accessibilityHint("Opens an enlarged view")
                 .sheet(isPresented: $enlarged) {
                     VStack(alignment: .trailing) {
                         Button("Done") { enlarged = false }.keyboardShortcut(.cancelAction)
                         ScrollView([.vertical, .horizontal]) {
-                            Image(nsImage: image).resizable().scaledToFit().frame(width: 1050)
+                            ReadableFigureImage(image: image, maxWidth: 1000, maxHeight: 1000)
                                 .accessibilityLabel(Text(verbatim: figure.alt))
                         }
                     }.padding(16).frame(idealWidth: 850, idealHeight: 690)

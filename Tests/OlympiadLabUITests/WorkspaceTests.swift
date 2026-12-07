@@ -119,6 +119,20 @@ final class WorkspaceTests: XCTestCase {
         let secondStatement = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "Anna built a wall")).firstMatch
         XCTAssertTrue(secondStatement.waitForExistence(timeout: 8))
         XCTAssertEqual(app.staticTexts.matching(identifier: "contest-question-statement").count, 1)
+        let questionPicker = app.popUpButtons["contest-question-picker"]
+        for number in [12, 18] {
+            questionPicker.click()
+            app.menuItems["\(number) of 30"].click()
+            let figure = app.buttons["contest-figure-q\(number)-01.png"]
+            XCTAssertTrue(figure.waitForExistence(timeout: 8))
+            XCTAssertGreaterThan(figure.frame.height, 175)
+            XCTAssertLessThanOrEqual(figure.frame.height, 312)
+            XCTAssertLessThanOrEqual(figure.frame.width, 482)
+            let screenshot = XCTAttachment(screenshot: app.windows.firstMatch.screenshot())
+            screenshot.name = "Math Kangaroo question \(number)"
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+        }
         app.buttons["Submit Contest"].click()
         app.windows.firstMatch.sheets.firstMatch.buttons["Submit Answers"].click()
         let result = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "1 of 30 correct")).firstMatch

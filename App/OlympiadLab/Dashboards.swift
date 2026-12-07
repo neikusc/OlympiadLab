@@ -17,22 +17,24 @@ struct StudentDashboard: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 27) {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Hello, \(profile?.name ?? "student")").font(.system(size: 36, weight: .semibold, design: .serif))
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Hello, \(profile?.name ?? "student")")
+                        .font(StudentReadingStyle.font(40, weight: .bold))
+                        .accessibilityAddTraits(.isHeader)
                     if let grade = profile?.grade {
-                        Text("Grade \(grade)").foregroundStyle(.secondary)
+                        Text("Grade \(grade)").font(StudentReadingStyle.font(18, weight: .semibold))
+                            .foregroundStyle(.secondary)
                     }
                     if !model.archivedContests.isEmpty {
                         Button("Choose a Bundled Contest", systemImage: "books.vertical", action: openContests)
                             .buttonStyle(.borderedProminent)
-                        Text("Bundled contests are ready to start.").foregroundStyle(.secondary)
                     }
                     if let unfinished {
                         Button(unfinished.phase == .paused ? "Open Paused Test" : "Continue Test", systemImage: "play.fill") {
                             open(unfinished.id, false)
                         }.buttonStyle(.borderedProminent)
                     } else {
-                        Button("Start Official Test", systemImage: "play.fill", action: start).buttonStyle(.borderedProminent)
+                        Button("Start Official Test", systemImage: "play.fill", action: start).buttonStyle(.bordered)
                             .disabled(profile?.grade == nil || model.eligibleCount(for: owner) == 0 || model.busy)
                         if profile?.grade == nil {
                             Text("Ask a parent to choose your grade.").foregroundStyle(.secondary)
@@ -40,20 +42,22 @@ struct StudentDashboard: View {
                             Text("No approved test is available at this grade and question count. Ask a parent to check the question bank.").foregroundStyle(.secondary)
                         }
                     }
-                }
-                HStack(alignment: .top, spacing: 45) {
+                }.controlSize(.large)
+                    .padding(26).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(StudentReadingStyle.accent.opacity(0.09), in: RoundedRectangle(cornerRadius: 22))
+                HStack(alignment: .top, spacing: 14) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Latest score").font(.headline)
+                        Text("Latest score").font(StudentReadingStyle.font(18, weight: .bold))
                         if let result = finalized.first?.result {
-                            Text("\(result.correctCount) / \(result.questionCount)").font(.largeTitle.bold())
+                            Text("\(result.correctCount) / \(result.questionCount)").font(StudentReadingStyle.font(30, weight: .bold))
                         } else { Text("No graded test yet").foregroundStyle(.secondary) }
-                    }
+                    }.frame(maxWidth: .infinity, alignment: .leading)
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Completed tests").font(.headline)
-                        Text(finalized.count.formatted()).font(.largeTitle.bold())
-                    }
+                        Text("Completed tests").font(StudentReadingStyle.font(18, weight: .bold))
+                        Text(finalized.count.formatted()).font(StudentReadingStyle.font(30, weight: .bold))
+                    }.frame(maxWidth: .infinity, alignment: .leading)
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Badges").font(.headline)
+                        Text("Badges").font(StudentReadingStyle.font(18, weight: .bold))
                         let badges = finalized.flatMap { $0.result?.badges ?? [] }
                         if badges.isEmpty { Text("No badges yet").foregroundStyle(.secondary) }
                         else {
@@ -62,15 +66,16 @@ struct StudentDashboard: View {
                                 if count > 0 { Label("\(badge.rawValue.capitalized) · \(count)", systemImage: "seal.fill") }
                             }
                         }
-                    }
-                }
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                }.padding(18)
+                    .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
                 Divider()
-                Text("Recent tests").font(.title2.bold())
+                Text("Recent tests").font(StudentReadingStyle.font(24, weight: .bold))
                 let contestHistory = model.contestAttempts(for: owner).prefix(6)
                 if history.isEmpty && contestHistory.isEmpty { Text("Your tests will appear here.").foregroundStyle(.secondary) }
                 ForEach(contestHistory) { contest in
                     VStack(alignment: .leading) {
-                        Text(contest.title).font(.headline)
+                        Text(contest.title).font(StudentReadingStyle.font(18, weight: .semibold))
                         Text(contest.correctCount.map { "\($0) of \(contest.questionCount) correct" }
                              ?? (contest.submittedAt == nil ? "In progress · \(contest.answeredCount) answered" : "Submitted · Ungraded"))
                             .foregroundStyle(.secondary)
@@ -79,7 +84,7 @@ struct StudentDashboard: View {
                 ForEach(history.filter { !$0.phase.isUnfinished }.prefix(12)) { attempt in
                     HStack {
                         VStack(alignment: .leading) {
-                            Text(attempt.test.title).font(.headline)
+                            Text(attempt.test.title).font(StudentReadingStyle.font(18, weight: .semibold))
                             if let result = attempt.result {
                                 Text("\(result.correctCount) of \(result.questionCount) · \(result.gradedAt.formatted(date: .abbreviated, time: .omitted))")
                                     .foregroundStyle(.secondary)
@@ -98,7 +103,7 @@ struct StudentDashboard: View {
                 }
                 Divider()
                 MasteryPanel(model: model, owner: owner)
-            }.frame(maxWidth: 900, alignment: .leading)
+            }.font(StudentReadingStyle.font(16)).frame(maxWidth: 900, alignment: .leading)
                 .padding(32).frame(maxWidth: .infinity)
         }
     }
@@ -271,7 +276,7 @@ private struct MasteryPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Topic mastery").font(.title2.bold())
+            Text("Topic mastery").font(StudentReadingStyle.font(24, weight: .bold))
             Picker("Topic", selection: $topicID) {
                 Text("Choose a topic").tag(nil as String?)
                 ForEach(model.topics) { topic in Text(topic.label).tag(Optional(topic.id)) }

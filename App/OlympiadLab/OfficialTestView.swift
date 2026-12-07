@@ -36,7 +36,7 @@ struct OfficialTestView: View {
                     VStack(alignment: .leading, spacing: 22) {
                         HStack(alignment: .firstTextBaseline) {
                             Text("Question \(index + 1) of \(attempt.problems.count)")
-                                .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                                .font(StudentReadingStyle.font(24, weight: .bold)).accessibilityAddTraits(.isHeader)
                             Spacer()
                             TimelineView(.periodic(from: .now, by: 1)) { context in
                                 let seconds = max(0, Int(ceil(attempt.remaining(at: context.date))))
@@ -58,7 +58,7 @@ struct OfficialTestView: View {
                         } else if let tolerance = problem.rule.tolerance {
                             Text("An absolute difference of up to \(tolerance) is accepted.").foregroundStyle(.secondary)
                         }
-                        AnswerInputView(problem: problem, value: $draft, disabled: !canAnswer, asset: model.asset)
+                        AnswerInputView(problem: problem, value: $draft, disabled: !canAnswer, zoom: scale, asset: model.asset)
                         HStack {
                             Button("Submit Answer") { submit() }
                                 .buttonStyle(.borderedProminent).keyboardShortcut(.return, modifiers: [.command])
@@ -189,6 +189,7 @@ struct AnswerInputView: View {
     let problem: ProblemRevision
     @Binding var value: String
     let disabled: Bool
+    let zoom: Double
     let asset: (AssetReference) -> Data?
 
     var body: some View {
@@ -199,7 +200,9 @@ struct AnswerInputView: View {
                         Button { value = choice.id } label: {
                             Label(choice.text.isEmpty ? "Option \(choice.id)" : choice.text,
                                   systemImage: value == choice.id ? "largecircle.fill.circle" : "circle")
-                                .frame(maxWidth: .infinity, alignment: .leading).padding(5)
+                                .font(StudentReadingStyle.font(StudentReadingStyle.answerSize * zoom))
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, alignment: .leading).padding(7)
                         }
                         .buttonStyle(.bordered)
                         .accessibilityAddTraits(value == choice.id ? .isSelected : [])
@@ -212,6 +215,7 @@ struct AnswerInputView: View {
             }
         } else {
             TextField("Your answer", text: $value).textFieldStyle(.roundedBorder)
+                .font(StudentReadingStyle.font(StudentReadingStyle.answerSize * zoom))
                 .frame(maxWidth: 400).disabled(disabled)
         }
     }

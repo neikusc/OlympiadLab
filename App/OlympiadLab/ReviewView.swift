@@ -21,7 +21,7 @@ struct ReviewView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 17) {
-                Text("Review · \(attempt.test.title)").font(.title.bold())
+                Text("Review · \(attempt.test.title)").font(StudentReadingStyle.font(30, weight: .bold))
                 HStack {
                     Button("Previous", systemImage: "chevron.left") { index -= 1 }.disabled(index == 0)
                     Picker("Question", selection: $index) {
@@ -34,7 +34,7 @@ struct ReviewView: View {
                 Text(question.isCorrect ? "Solved in the official test" : question.isAttempted ? "Not solved in the official test" : "Unattempted in the official test")
                     .foregroundStyle(.secondary)
                 ProblemContentView(problem: problem, zoom: scale, asset: model.asset)
-                AnswerInputView(problem: problem, value: $answer, disabled: model.busy, asset: model.asset)
+                AnswerInputView(problem: problem, value: $answer, disabled: model.busy, zoom: scale, asset: model.asset)
                 HStack {
                     Button("Check Practice Answer") {
                         Task { await model.perform {

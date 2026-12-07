@@ -12,8 +12,8 @@ struct ProblemContentView: View {
         VStack(alignment: .leading, spacing: 16) {
             if !problem.statement.isEmpty {
                 Text(verbatim: problem.statement)
-                    .font(.system(size: 22 * zoom))
-                    .lineSpacing(4)
+                    .font(StudentReadingStyle.font(StudentReadingStyle.problemSize * zoom, weight: .medium))
+                    .lineSpacing(8)
                     .textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -39,7 +39,7 @@ struct ContentBlocksView: View {
                     case .text:
                         if let text = block.text {
                             Text(verbatim: text)
-                                .font(.system(size: 22 * zoom))
+                                .font(StudentReadingStyle.font(StudentReadingStyle.problemSize * zoom))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     case .math:
@@ -63,7 +63,7 @@ struct ContentBlocksView: View {
                                     }
                                 }
                             }
-                            .font(.system(size: 22 * zoom))
+                            .font(StudentReadingStyle.font(StudentReadingStyle.problemSize * zoom))
                         }
                     case .table:
                         if let rows = block.rows {
@@ -83,7 +83,8 @@ struct ContentBlocksView: View {
                     GridRow {
                         ForEach(Array(row.enumerated()), id: \.offset) { _, value in
                             Text(verbatim: value)
-                                .font(.system(size: 22 * zoom, weight: rowIndex == 0 ? .semibold : .regular))
+                                .font(StudentReadingStyle.font(StudentReadingStyle.answerSize * zoom,
+                                                              weight: rowIndex == 0 ? .semibold : .regular))
                                 .fixedSize()
                                 .padding(.vertical, 6)
                                 .accessibilityAddTraits(rowIndex == 0 ? .isHeader : [])
@@ -113,10 +114,7 @@ struct ReusableFigureView: View {
                 enlargement = 1
                 showEnlarged = true
             } label: {
-                Image(nsImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxWidth: 440, maxHeight: 240, alignment: .leading)
+                ReadableFigureImage(image: image, maxWidth: 480, maxHeight: 310)
                     .accessibilityHidden(true)
             }
             .buttonStyle(.plain)
@@ -143,10 +141,7 @@ struct ReusableFigureView: View {
                     .keyboardShortcut(.cancelAction)
             }
             ScrollView([.horizontal, .vertical]) {
-                Image(nsImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: min(660, max(480, image.size.width)) * enlargement)
+                ReadableFigureImage(image: image, maxWidth: 500 * enlargement, maxHeight: 420 * enlargement)
                     .accessibilityLabel(Text(verbatim: reference.alt))
                     .padding(4)
             }

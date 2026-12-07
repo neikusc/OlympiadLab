@@ -15,18 +15,18 @@ struct MathContentView: View {
         Group {
             if failed || !ContentImporter.isSupportedMathML(markup) {
                 Text(verbatim: accessibilityText)
-                    .font(.system(size: 22 * zoom))
+                    .font(StudentReadingStyle.font(StudentReadingStyle.problemSize * zoom))
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 ScrollView(.horizontal) {
-                    EquationWebView(markup: markup, fontSize: 22 * zoom) { size in
+                    EquationWebView(markup: markup, fontSize: StudentReadingStyle.problemSize * zoom) { size in
                         if let size {
                             renderingSize = size
                         } else {
                             failed = true
                         }
                     }
-                    .frame(width: max(80, renderingSize.width), height: max(32 * zoom, renderingSize.height))
+                    .frame(width: max(80, renderingSize.width), height: max(40 * zoom, renderingSize.height))
                     .accessibilityHidden(true)
                 }
                 .accessibilityElement(children: .ignore)
