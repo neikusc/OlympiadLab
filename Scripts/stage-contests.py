@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from fractions import Fraction
 from pathlib import Path
 
 
@@ -74,6 +75,33 @@ def beaver_questions(paper, target, pages, paper_digest, cache):
     return questions
 
 
+def numeric_rule(question):
+    def number(value):
+        if not isinstance(value, str):
+            raise ValueError("Numeric answer keys must be strings")
+        token = value.strip()
+        if re.fullmatch(r"[+-]?[0-9]{1,12}\s*/\s*[+-]?[0-9]{1,12}", token):
+            numerator, denominator = token.split("/")
+            if int(denominator) == 0:
+                raise ValueError("Numeric answer key has a zero denominator")
+            return Fraction(int(numerator), int(denominator))
+        if re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)", token) and sum(c.isdigit() for c in token) <= 12:
+            return Fraction(token)
+        raise ValueError(f"Invalid numeric answer key: {value}")
+
+    accepted = question.get("accepted")
+    if not isinstance(accepted, list) or not accepted or question.get("choices"):
+        raise ValueError("A numeric question requires accepted values and an empty choice list")
+    for value in accepted:
+        number(value)
+    precision, tolerance = question.get("precision"), question.get("tolerance")
+    if precision is not None and (type(precision) is not int or not 0 <= precision <= 12 or tolerance is not None):
+        raise ValueError("Use either a precision from 0 to 12 or an absolute tolerance")
+    if tolerance is not None and number(tolerance) < 0:
+        raise ValueError("An answer tolerance must be non-negative")
+    return {"kind": "numeric", "accepted": accepted, "precision": precision, "tolerance": tolerance}
+
+
 def answer_sheet(series, year, paper, solutions, paper_digest, target, cache):
     if series == "cemc-bcc-grade-5-6" and year in BEAVER_KEYS:
         key = BEAVER_KEYS[year]
@@ -85,18 +113,17 @@ def answer_sheet(series, year, paper, solutions, paper_digest, target, cache):
     metadata = paper.with_name("contest.json")
     if metadata.is_file():
         data = json.loads(metadata.read_text(encoding="utf-8"))
-        if data.get("source", {}).get("sha256") != paper_digest:
+        if paper.is_file() and data.get("source", {}).get("sha256") != paper_digest:
             raise ValueError(f"The question metadata does not match {paper}")
         questions = data["questions"]
-        options = [choice["id"] for choice in questions[0]["choices"]] if questions else []
-        if (not options or [question["number"] for question in questions] != list(range(1, len(questions) + 1))
-                or any([choice["id"] for choice in question["choices"]] != options or question["source_page"] < 1
-                       for question in questions)):
+        if not (1 <= len(questions) <= 200) or [q["number"] for q in questions] != list(range(1, len(questions) + 1)):
             raise ValueError(f"Inconsistent answer sheet in {metadata}")
         native_questions = []
+        options = None
+        key = []
         for question in questions:
             choices = []
-            for option in question["choices"]:
+            for option in question.get("choices", []):
                 choice = {"id": option["id"], "text": option.get("text")}
                 if option.get("image"):
                     choice["figure"] = copy_figure(paper.parent, target, option["image"], f"Illustration for choice {option['id']}")
@@ -104,11 +131,24 @@ def answer_sheet(series, year, paper, solutions, paper_digest, target, cache):
                     raise ValueError(f"Missing choice content in {metadata}, question {question['number']}")
                 choices.append(choice)
             figures = [copy_figure(paper.parent, target, figure["file"], figure.get("alt") or "Question illustration")
-                       for figure in question["figures"]]
+                       for figure in question.get("figures", [])]
             if not question["statement"].strip():
                 raise ValueError(f"Missing question statement in {metadata}, question {question['number']}")
-            native_questions.append({"statement": question["statement"], "figures": figures, "choices": choices})
-        bundle = {"choices": options, "questions": native_questions}
+            native = {"statement": question["statement"], "figures": figures, "choices": choices}
+            if question.get("type") == "numeric":
+                native["numericRule"] = numeric_rule(question)
+                key.append("")
+            else:
+                choice_ids = [choice["id"] for choice in choices]
+                if (not 2 <= len(choice_ids) <= 12 or len(set(choice_ids)) != len(choice_ids)
+                        or any(not choice.strip() for choice in choice_ids) or options not in (None, choice_ids)):
+                    raise ValueError(f"Inconsistent choices in {metadata}, question {question['number']}")
+                options = choice_ids
+                key.append(question.get("correct_choice"))
+            native_questions.append(native)
+        bundle = {"choices": options or [], "questions": native_questions}
+        if options and all(answer is not None for answer in key):
+            bundle["answerKey"] = key
         if series == "math-kangaroo-usa-grade-5-6" and year == "2025":
             if paper_digest != KANGAROO_KEY["problemsSHA256"]:
                 raise ValueError(f"The checked Math Kangaroo booklet changed: {paper}")
@@ -120,10 +160,10 @@ def answer_sheet(series, year, paper, solutions, paper_digest, target, cache):
 def stage(source, destination, cache):
     contests = []
     known_ids = set()
-    papers = sorted(source.rglob("problems.pdf"))
+    folders = {p.parent for name in ("problems.pdf", "contest.json") for p in source.rglob(name)}
     destination.mkdir(parents=True)
-    for paper in papers:
-        folder = paper.parent
+    for folder in sorted(folders):
+        paper = folder / "problems.pdf"
         series = folder.parent
         if not re.fullmatch(r"[0-9]{4}", folder.name):
             raise ValueError(f"Expected a four-digit contest year in {folder}")
@@ -135,15 +175,21 @@ def stage(source, destination, cache):
         target = destination / contest_id
         target.mkdir()
         solutions = folder / "solutions.pdf"
-        check_pdf(paper)
-        paper_digest = digest(paper)
+        if paper.is_file():
+            check_pdf(paper)
+        paper_digest = digest(paper if paper.is_file() else folder / "contest.json")
         sheet = answer_sheet(series.name, folder.name, paper, solutions, paper_digest, target, cache)
         if "answerKey" in sheet and (len(sheet["answerKey"]) != len(sheet["questions"])
-                                     or not set(sheet["answerKey"]) <= set(sheet["choices"])):
+                                     or any(answer != "" if "numericRule" in question else answer not in sheet["choices"]
+                                            for question, answer in zip(sheet["questions"], sheet["answerKey"]))):
             raise ValueError(f"Invalid answer key for {paper}")
+        revision = paper_digest
+        if paper.is_file() and any("numericRule" in question for question in sheet["questions"]):
+            metadata_digest = digest(folder / "contest.json")
+            revision = hashlib.sha256(f"{paper_digest}:{metadata_digest}".encode()).hexdigest()
         contests.append({
             "id": contest_id, "title": title, "subject": subject, "year": int(folder.name),
-            "grades": grades, "documentDigest": paper_digest, **sheet,
+            "grades": grades, "documentDigest": revision, **sheet,
         })
     contests.sort(key=lambda contest: (contest["subject"], contest["title"], -contest["year"]))
     (destination / "index.json").write_text(json.dumps(contests, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

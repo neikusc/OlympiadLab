@@ -72,7 +72,7 @@ struct StudentDashboard: View {
                     VStack(alignment: .leading) {
                         Text(contest.title).font(.headline)
                         Text(contest.correctCount.map { "\($0) of \(contest.questionCount) correct" }
-                             ?? (contest.submittedAt == nil ? "In progress · \(contest.answers.count) answered" : "Submitted · Ungraded"))
+                             ?? (contest.submittedAt == nil ? "In progress · \(contest.answeredCount) answered" : "Submitted · Ungraded"))
                             .foregroundStyle(.secondary)
                     }
                 }

@@ -80,7 +80,7 @@ final class AppModel {
             }) { return active.id }
             let attempt = try ContestAttempt(profileID: student, contestID: contest.id, title: contest.displayTitle,
                                              documentDigest: sheet.digest, questionCount: sheet.questionCount,
-                                             choices: sheet.choices, startedAt: clock())
+                                             choices: sheet.choices, numericRules: sheet.numericRules, startedAt: clock())
             attempts.append(attempt)
             state.archivedContestAttempts = attempts
             return attempt.id
@@ -99,6 +99,10 @@ final class AppModel {
 
     func selectContestAnswer(_ answer: String?, question: Int, attempt: UUID) async throws {
         try await updateContest(attempt) { try $0.select(answer, at: question) }
+    }
+
+    func submitContestNumericAnswer(_ answer: String, question: Int, attempt: UUID) async throws {
+        try await updateContest(attempt) { try $0.submitNumeric(answer, at: question) }
     }
 
     func submitContest(_ id: UUID, contest: ArchivedContest) async throws {

@@ -34,7 +34,7 @@
   outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ContestArchive", "$(TARGET_TEMP_DIR)/ContestArchiveStaging");
   runOnlyForDeploymentPostprocessing = 0;
   shellPath = /bin/sh;
-  shellScript = "set -eu\nexec /usr/bin/python3 -B \"$SRCROOT/Scripts/stage-contests.py\" \"$SRCROOT/output\" \"$SCRIPT_OUTPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_1\"\n";
+  shellScript = "set -eu\nexec /usr/bin/python3 -B \"$SRCROOT/Scripts/stage-contests.py\" \"${OLYMPIAD_CONTEST_SOURCE:-$SRCROOT/output}\" \"$SCRIPT_OUTPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_1\"\n";
  };
  9EF48C4924F9C55C0730D025 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
  725BD986F6C6FAF826718928 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};

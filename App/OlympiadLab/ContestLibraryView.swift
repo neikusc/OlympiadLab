@@ -13,12 +13,24 @@ struct ArchivedContest: Decodable, Identifiable, Sendable {
     let questions: [ArchivedQuestion]?
     let answerKey: [String]?
 
-    var sheet: (digest: String, choices: [String], questionCount: Int, answerKey: [String]?)? {
+    var sheet: (digest: String, choices: [String], questionCount: Int, answerKey: [String]?, numericRules: [Int: AnswerRule])? {
         guard let documentDigest, let choices, let questions,
-              (1...200).contains(questions.count), questions.allSatisfy({ $0.choices.map(\.id) == choices }),
-              (2...12).contains(choices.count), Set(choices).count == choices.count,
-              answerKey.map({ $0.count == questions.count && $0.allSatisfy(choices.contains) }) ?? true else { return nil }
-        return (documentDigest, choices, questions.count, answerKey)
+              (1...200).contains(questions.count), Set(choices).count == choices.count else { return nil }
+        var numericRules: [Int: AnswerRule] = [:]
+        for (index, question) in questions.enumerated() {
+            if let rule = question.numericRule {
+                guard rule.kind == .numeric, question.choices.isEmpty, (try? rule.validate(choiceIDs: [])) != nil else { return nil }
+                numericRules[index] = rule
+            } else if !(2...12).contains(choices.count) || question.choices.map(\.id) != choices {
+                return nil
+            }
+        }
+        if let answerKey {
+            guard answerKey.count == questions.count, answerKey.enumerated().allSatisfy({ index, answer in
+                numericRules[index] != nil ? answer.isEmpty : choices.contains(answer)
+            }) else { return nil }
+        }
+        return (documentDigest, choices, questions.count, answerKey, numericRules)
     }
 
     static func load(in directory: URL) -> [Self] {
@@ -55,6 +67,7 @@ struct ArchivedQuestion: Decodable, Sendable {
     let artwork: Figure?
     let figures: [Figure]?
     let choices: [Choice]
+    let numericRule: AnswerRule?
 }
 
 struct ContestLibraryView: View {
@@ -123,7 +136,7 @@ struct ContestLibraryView: View {
                         if let sheet = contest.sheet {
                             HStack {
                                 if !inProgress {
-                                    Text("\(sheet.questionCount) questions · \(sheet.answerKey == nil ? "Ungraded" : "Automatically scored")")
+                                    Text("\(sheet.questionCount) questions · \(sheet.answerKey == nil && sheet.numericRules.count < sheet.questionCount ? "Ungraded" : "Automatically scored")")
                                         .foregroundStyle(.secondary)
                                     Button(matching.contains(where: { $0.submittedAt == nil }) ? "Resume Contest" : "Start Contest") {
                                         Task { await model.perform {
@@ -150,7 +163,7 @@ struct ContestLibraryView: View {
                         if let attempt = displayed ?? matching.first, let submitted = attempt.submittedAt {
                             let label = attempt.correctCount.map { "\($0) of \(attempt.questionCount) correct" } ?? "Submitted · No answer key"
                             Text(label + " · " + submitted.formatted(date: .abbreviated, time: .omitted)).font(.headline)
-                            Text("\(attempt.questionCount - attempt.answers.count) unanswered").foregroundStyle(.secondary)
+                            Text("\(attempt.questionCount - attempt.answeredCount) unanswered").foregroundStyle(.secondary)
                         }
                         if let displayed, inProgress, let directory = model.contestDirectory,
                            let problems = contest.questions, problems.indices.contains(question) {
@@ -211,10 +224,12 @@ struct ContestLibraryView: View {
                             .accessibilityIdentifier("contest-answer-\(letter)")
                     }
                 }
-                Button("Clear Choice") { changeAnswer(nil, attempt: attempt) }
-                    .disabled(attempt.answers[question] == nil || model.busy)
+                if attempt.numericRule(at: question) == nil {
+                    Button("Clear Choice") { changeAnswer(nil, attempt: attempt) }
+                        .disabled(attempt.answers[question] == nil || model.busy)
+                }
                 Spacer()
-                Text("\(attempt.answers.count) answered").foregroundStyle(.secondary)
+                Text("\(attempt.answeredCount) answered").foregroundStyle(.secondary)
                 Button("Submit Contest") { confirmSubmit = true }.disabled(model.busy)
             }
         }
@@ -235,7 +250,9 @@ struct ContestLibraryView: View {
                 ForEach(problem.figures ?? [], id: \.file) { figure in
                     ContestQuestionFigure(figure: figure, directory: directory, artwork: false)
                 }
-                if problem.artwork == nil {
+                if let rule = attempt.numericRule(at: question) {
+                    ContestNumericAnswerInput(model: model, attempt: attempt, question: question, rule: rule, zoom: zoom)
+                } else if problem.artwork == nil {
                     let hasImageChoices = problem.choices.allSatisfy { $0.figure != nil && $0.text == nil }
                     let columns = hasImageChoices
                         ? [GridItem(.adaptive(minimum: 160 * zoom), spacing: 10)]
@@ -277,6 +294,61 @@ struct ContestLibraryView: View {
     private func changeAnswer(_ answer: String?, attempt: ContestAttempt) {
         let index = question
         Task { await model.perform { try await model.selectContestAnswer(answer, question: index, attempt: attempt.id) } }
+    }
+}
+
+private struct ContestNumericAnswerInput: View {
+    let model: AppModel
+    let attempt: ContestAttempt
+    let question: Int
+    let rule: AnswerRule
+    let zoom: Double
+    @State private var answer = ""
+    @State private var formatMessage: String?
+
+    private var previous: [ContestAttempt.NumericSubmission] { attempt.submissions(at: question) }
+    private var remaining: Int { ContestAttempt.numericSubmissionLimit - previous.count }
+    private var canSubmit: Bool { previous.last?.correct != true && remaining > 0 && !model.busy }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let precision = rule.precision {
+                Text("Round to \(precision) decimal places.")
+            } else if let tolerance = rule.tolerance {
+                Text("An absolute difference of up to \(tolerance) is accepted.")
+            }
+            if previous.last?.correct != true {
+                HStack {
+                    TextField("Your answer", text: $answer).textFieldStyle(.roundedBorder)
+                        .font(.system(size: 22 * zoom)).frame(maxWidth: 300)
+                        .disabled(!canSubmit).onSubmit { submit() }
+                        .accessibilityIdentifier("contest-written-answer")
+                    Button("Submit Answer", action: submit).buttonStyle(.borderedProminent)
+                        .disabled(!canSubmit || answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+                Text(remaining == 1 ? "1 submission left" : "\(remaining) submissions left").foregroundStyle(.secondary)
+            }
+            if let formatMessage {
+                Text(formatMessage).accessibilityAddTraits(.updatesFrequently)
+            } else if let last = previous.last {
+                let feedback = last.correct ? "Correct. Well done!" : remaining > 0 ? "Incorrect. Try again." : "Incorrect. You’ve used all three submissions."
+                Text(feedback).accessibilityAddTraits(.updatesFrequently)
+            }
+        }
+    }
+
+    private func submit() {
+        guard canSubmit, !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        let value = answer
+        Task { await model.perform {
+            do {
+                try await model.submitContestNumericAnswer(value, question: question, attempt: attempt.id)
+                formatMessage = nil
+                answer = ""
+            } catch LearningError.invalidAnswer {
+                formatMessage = "Enter a number, decimal, or fraction such as 3/4. Your submission was not counted."
+            }
+        } }
     }
 }
 

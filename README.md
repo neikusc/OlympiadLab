@@ -32,6 +32,8 @@ Run `bash Scripts/package-local.sh` from the repository root to create `dist/Oly
 
 From the student dashboard select **Choose a Bundled Contest**, choose a contest, then select **Start Contest**. Work through one question at a time and change or clear selections until **Submit Contest**. The result counts correct answers out of the entire contest. A blank answer earns zero. The app retains prior results and saves in-progress choices by student.
 
+Written-answer questions give immediate feedback after **Submit Answer**. Each problem allows three valid submissions and locks when solved. Integers, decimals, and fractions are accepted, and an invalid format uses no submission. To add a written question to a bundled `output/<series>/<year>/contest.json`, set its `type` to `numeric`, supply the accepted answers as strings in `accepted`, and omit `choices` or use an empty list. A JSON-only contest can be built without a source PDF.
+
 Beaver is listed under **Computing** and uses the matching publisher solution booklets. Math Kangaroo is listed under **Mathematics**. Its key follows the US individual Grades 5–6 booklet. The published solution listing was cross-checked with the printed choices. For question 21, all 15 original bananas and pears must become apples, so all seven final bananas come from original apples, making E the correct option. [Math Kangaroo USA solution listing](https://mathkangaroo.oasis-lms.com/AssetListing/2025-Solutions-Grades-5-6-23082/2025Solutions56edAOG01082-32385)
 
 These are untimed contest attempts. They record results separately from daily official tests and badges. The official question bank still requires review for manual imports. Parents can change contest subjects in **Contest Library**.

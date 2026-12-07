@@ -126,6 +126,52 @@ final class WorkspaceTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["29 unanswered"].exists)
     }
 
+    func testWrittenContestGivesImmediateFeedbackAndLimitsSubmissions() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["OLYMPIAD_UI_TEST_SESSION"] = UUID().uuidString
+        app.launch()
+        let create = app.buttons["Create student profile"]
+        XCTAssertTrue(create.waitForExistence(timeout: 10))
+        create.click()
+        let name = app.textFields["Name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.click()
+        name.typeText("Written answer student")
+        app.buttons["Continue"].click()
+        XCTAssertTrue(app.staticTexts["Ask a parent to choose your grade."].waitForExistence(timeout: 8))
+
+        let library = app.buttons["Contest Library"]
+        try XCTSkipUnless(library.exists, "Run with the synthetic written-answer contest archive.")
+        library.click()
+        let contest = app.buttons["contest-synthetic-written-2026"]
+        try XCTSkipUnless(contest.waitForExistence(timeout: 3), "Run with the synthetic written-answer contest archive.")
+        contest.click()
+        app.buttons["start-bundled-contest"].click()
+        let field = app.textFields["contest-written-answer"]
+        XCTAssertTrue(field.waitForExistence(timeout: 6))
+        func submit(_ value: String) {
+            field.click()
+            field.typeKey("a", modifierFlags: .command)
+            field.typeText(value)
+            app.buttons["Submit Answer"].click()
+        }
+        submit("x")
+        XCTAssertTrue(app.staticTexts["Enter a number, decimal, or fraction such as 3/4. Your submission was not counted."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["3 submissions left"].exists)
+        submit("0")
+        XCTAssertTrue(app.staticTexts["Incorrect. Try again."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["2 submissions left"].exists)
+        submit("1")
+        XCTAssertTrue(app.staticTexts["1 submission left"].waitForExistence(timeout: 5))
+        submit("0.5")
+        XCTAssertTrue(app.staticTexts["Correct. Well done!"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Submit Answer"].exists)
+        app.buttons["Submit Contest"].click()
+        app.windows.firstMatch.sheets.firstMatch.buttons["Submit Answers"].click()
+        let result = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "1 of 2 correct")).firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 8))
+    }
+
     func testOnlyApprovedSampleCanBeTakenAndChoiceSubmissionIsExplicit() {
         let app = XCUIApplication()
         app.launchEnvironment["OLYMPIAD_UI_TEST_SESSION"] = UUID().uuidString

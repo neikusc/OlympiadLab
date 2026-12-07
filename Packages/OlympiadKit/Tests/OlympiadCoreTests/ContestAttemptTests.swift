@@ -36,3 +36,42 @@ import Testing
     #expect(contest.questionCount == 3)
     #expect(contest.answers.isEmpty)
 }
+
+@Test func writtenAnswersAreValidatedAndGradedBeforeFinalSubmission() throws {
+    let now = Date(timeIntervalSince1970: 100)
+    let rule = AnswerRule(kind: .numeric, accepted: ["1/2"])
+    var contest = try ContestAttempt(profileID: UUID(), contestID: "mixed", title: "Mixed contest",
+                                     documentDigest: "revision", questionCount: 3, choices: ["A", "B"],
+                                     numericRules: [0: rule, 1: rule], startedAt: now)
+    #expect(throws: LearningError.invalidAnswer) { try contest.submitNumeric("1/0", at: 0) }
+    #expect(contest.submissions(at: 0).isEmpty)
+    try contest.submitNumeric("1", at: 0)
+    #expect(contest.submissions(at: 0).last?.correct == false)
+    try contest.submitNumeric("2", at: 0)
+    let data = try JSONEncoder().encode(contest)
+    contest = try JSONDecoder().decode(ContestAttempt.self, from: data)
+    try contest.submitNumeric("0.50", at: 0)
+    #expect(contest.submissions(at: 0).map(\.correct) == [false, false, true])
+    #expect(throws: LearningError.alreadySolved) { try contest.submitNumeric("1/2", at: 0) }
+    for answer in ["0", "1", "2"] { try contest.submitNumeric(answer, at: 1) }
+    #expect(throws: LearningError.submissionLimit) { try contest.submitNumeric("1/2", at: 1) }
+    try contest.select("B", at: 2)
+    #expect(contest.correctCount == nil)
+    try contest.submit(key: ["", "", "B"], at: now)
+    #expect(contest.correctCount == 2)
+    #expect(contest.answeredCount == 3)
+    try contest.validate()
+}
+
+@Test func writtenOnlyContestScoresAnUnansweredProblemAsZero() throws {
+    let now = Date(timeIntervalSince1970: 100)
+    let rule = AnswerRule(kind: .numeric, accepted: ["2"])
+    var contest = try ContestAttempt(profileID: UUID(), contestID: "written", title: "Written contest",
+                                     documentDigest: "revision", questionCount: 2, choices: [],
+                                     numericRules: [0: rule, 1: rule], startedAt: now)
+    try contest.submitNumeric("2", at: 0)
+    try contest.submit(key: nil, at: now)
+    #expect(contest.correctCount == 1)
+    #expect(contest.questionCount == 2)
+    #expect(contest.answeredCount == 1)
+}
