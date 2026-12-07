@@ -257,7 +257,8 @@ struct ContestLibraryView: View {
                     ContestNumericAnswerInput(model: model, attempt: attempt, question: question, rule: rule, zoom: zoom)
                 } else if problem.artwork == nil {
                     let hasImageChoices = problem.choices.allSatisfy { $0.figure != nil && $0.text == nil }
-                    let columns = hasImageChoices
+                    let hasShortChoices = problem.choices.allSatisfy { $0.figure == nil && ($0.text?.count ?? 0) <= 12 }
+                    let columns = hasImageChoices || hasShortChoices
                         ? [GridItem(.adaptive(minimum: 160 * zoom), spacing: 10)]
                         : [GridItem(.flexible())]
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
@@ -268,7 +269,7 @@ struct ContestLibraryView: View {
                                     Image(systemName: selected ? "largecircle.fill.circle" : "circle")
                                         .accessibilityHidden(true)
                                     Text(option.id).bold()
-                                    if let title = option.text {
+                                    if let title = option.text, title != option.id {
                                         Text(verbatim: title).fixedSize(horizontal: false, vertical: true)
                                     }
                                     if let figure = option.figure, let image = figure.image(in: directory) {
