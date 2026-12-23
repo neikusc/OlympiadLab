@@ -1,57 +1,390 @@
 // !$*UTF8*$!
 {
- archiveVersion = 1;
- classes = {};
- objectVersion = 77;
- objects = {
- 8EF0A1D07DC79B7C1D0D3252 = {isa = PBXBuildFile; fileRef = 433CDFECFBC5711BE2EE148B;};
- D082E785EA5A803E6B203698 = {isa = PBXBuildFile; productRef = C8DE0F97A49CC5169EC28CC3;};
- 4CFCE782258B30CF52A19550 = {isa = PBXBuildFile; productRef = 3612E39469DF943CD6843090;};
- 47B5F7FC54F41AD57A142B93 = {isa = PBXBuildFile; productRef = 22E1CB355CFAA87799826140;};
- D799BAE6088A90139B415FCC = {isa = PBXContainerItemProxy; containerPortal = 98F54143AB4E86B28C3AFEE0; proxyType = 1; remoteGlobalIDString = 7D1043473D55BFA90E8530D3; remoteInfo = OlympiadLab;};
- A6E83CBB3BA467BFCA77A293 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OlympiadLab.app; sourceTree = "BUILT_PRODUCTS_DIR";};
- B544762E152D9ED37AF63E5D = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OlympiadLabUITests.xctest; sourceTree = "BUILT_PRODUCTS_DIR";};
- 433CDFECFBC5711BE2EE148B = {isa = PBXFileReference; lastKnownFileType = folder; name = SampleContent; path = "Tests/Fixtures/Content/SampleContent"; sourceTree = "SOURCE_ROOT";};
- BE51EA0D2DF953559DB847BA = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (OlympiadLab.entitlements); target = 7D1043473D55BFA90E8530D3;};
- CCE57DCE79049C6511372AE8 = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (BE51EA0D2DF953559DB847BA); path = "App/OlympiadLab"; sourceTree = "<group>";};
- 5FD7C6369F9C8161222A5ABE = {isa = PBXFileSystemSynchronizedRootGroup; path = "Tests/OlympiadLabUITests"; sourceTree = "<group>";};
- FE710A58EBC1F90F7927A11A = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (D082E785EA5A803E6B203698, 4CFCE782258B30CF52A19550, 47B5F7FC54F41AD57A142B93); runOnlyForDeploymentPostprocessing = 0;};
- 66CF808585FDD22FEB6BDEB3 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
- FBDC4F23F93125BBEEAE800C = {isa = PBXGroup; children = (A6E83CBB3BA467BFCA77A293, B544762E152D9ED37AF63E5D); name = Products; sourceTree = "<group>";};
- DC76E9F0C0006E8F919E0C51 = {isa = PBXGroup; children = (CCE57DCE79049C6511372AE8, 5FD7C6369F9C8161222A5ABE, 433CDFECFBC5711BE2EE148B, FBDC4F23F93125BBEEAE800C); sourceTree = "<group>";};
- 7D1043473D55BFA90E8530D3 = {isa = PBXNativeTarget; buildConfigurationList = 10F22E9B1C74CB19D5242D9B; buildPhases = (9EF48C4924F9C55C0730D025, FE710A58EBC1F90F7927A11A, 964C11115A2B667F57890A72, 42DAC1B089F6F7453E274ED6); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (CCE57DCE79049C6511372AE8); name = OlympiadLab; packageProductDependencies = (C8DE0F97A49CC5169EC28CC3, 3612E39469DF943CD6843090, 22E1CB355CFAA87799826140); productName = OlympiadLab; productReference = A6E83CBB3BA467BFCA77A293; productType = "com.apple.product-type.application";};
- 21A4721043EF7FE8B14BE5D9 = {isa = PBXNativeTarget; buildConfigurationList = 2C89FC06BA9452D155609FB8; buildPhases = (725BD986F6C6FAF826718928, 66CF808585FDD22FEB6BDEB3, 35CE0A45A4EDB93CE3E4738F); buildRules = (); dependencies = (B6EBBA31D46E8F71AE1B6924); fileSystemSynchronizedGroups = (5FD7C6369F9C8161222A5ABE); name = OlympiadLabUITests; productName = OlympiadLabUITests; productReference = B544762E152D9ED37AF63E5D; productType = "com.apple.product-type.bundle.ui-testing";};
- 98F54143AB4E86B28C3AFEE0 = {isa = PBXProject; attributes = {LastSwiftUpdateCheck = 2660; LastUpgradeCheck = 2660; TargetAttributes = {7D1043473D55BFA90E8530D3 = {CreatedOnToolsVersion = 26.6;}; 21A4721043EF7FE8B14BE5D9 = {CreatedOnToolsVersion = 26.6; TestTargetID = 7D1043473D55BFA90E8530D3;};};}; buildConfigurationList = 862894B703A6DEDF96A9DD6C; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = DC76E9F0C0006E8F919E0C51; packageReferences = (582681C2EAE02B3F3D399C0C); productRefGroup = FBDC4F23F93125BBEEAE800C; projectDirPath = ""; projectRoot = ""; targets = (7D1043473D55BFA90E8530D3, 21A4721043EF7FE8B14BE5D9);};
- 964C11115A2B667F57890A72 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (8EF0A1D07DC79B7C1D0D3252); runOnlyForDeploymentPostprocessing = 0;};
- 35CE0A45A4EDB93CE3E4738F = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
- 42DAC1B089F6F7453E274ED6 = {
-  isa = PBXShellScriptBuildPhase;
-  alwaysOutOfDate = 1;
-  buildActionMask = 2147483647;
-  files = ();
-  inputPaths = ("$(SRCROOT)/Scripts/stage-contests.py", "$(SRCROOT)/Scripts/beaver-keys.json", "$(SRCROOT)/Scripts/kangaroo-2025-key.json", "$(SRCROOT)/Scripts/extract-beaver-questions.swift");
-  name = "Bundle local contest library";
-  outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ContestArchive", "$(TARGET_TEMP_DIR)/ContestArchiveStaging");
-  runOnlyForDeploymentPostprocessing = 0;
-  shellPath = /bin/sh;
-  shellScript = "set -eu\nexec /usr/bin/python3 -B \"$SRCROOT/Scripts/stage-contests.py\" \"${OLYMPIAD_CONTEST_SOURCE:-$SRCROOT/output}\" \"$SCRIPT_OUTPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_1\"\n";
- };
- 9EF48C4924F9C55C0730D025 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
- 725BD986F6C6FAF826718928 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
- B6EBBA31D46E8F71AE1B6924 = {isa = PBXTargetDependency; target = 7D1043473D55BFA90E8530D3; targetProxy = D799BAE6088A90139B415FCC;};
- 89E1FD6268CC0F221A2BE178 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = macosx; ALWAYS_SEARCH_USER_PATHS = NO; MACOSX_DEPLOYMENT_TARGET = 15.0; SWIFT_VERSION = 6.0; SWIFT_STRICT_CONCURRENCY = complete; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ENABLE_TESTABILITY = YES; ONLY_ACTIVE_ARCH = YES;};};
- E6DE6C99132752C914FEF632 = {isa = XCBuildConfiguration; name = Release; buildSettings = {SDKROOT = macosx; ALWAYS_SEARCH_USER_PATHS = NO; MACOSX_DEPLOYMENT_TARGET = 15.0; SWIFT_VERSION = 6.0; SWIFT_STRICT_CONCURRENCY = complete; ENABLE_USER_SCRIPT_SANDBOXING = YES;};};
- 1FF75C81AE4E5380C32AD715 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_NAME = OlympiadLab; ENABLE_USER_SCRIPT_SANDBOXING = NO; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = org.olympiadlab.mac; CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = "App/OlympiadLab/OlympiadLab.entitlements"; CODE_SIGN_IDENTITY = "-"; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; ENABLE_HARDENED_RUNTIME = YES; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ENABLE_TESTABILITY = YES; ONLY_ACTIVE_ARCH = YES;};};
- 180073E370966163BFFC2B65 = {isa = XCBuildConfiguration; name = Release; buildSettings = {PRODUCT_NAME = OlympiadLab; ENABLE_USER_SCRIPT_SANDBOXING = NO; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = org.olympiadlab.mac; CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = "App/OlympiadLab/OlympiadLab.entitlements"; CODE_SIGN_IDENTITY = "-"; CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; ENABLE_HARDENED_RUNTIME = YES; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";};};
- 94C1D7A82E2F92E70C5BA5D8 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_NAME = OlympiadLabUITests; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = org.olympiadlab.mac.uitests; TEST_TARGET_NAME = OlympiadLab; CODE_SIGN_STYLE = Automatic; CODE_SIGN_IDENTITY = "-"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ENABLE_TESTABILITY = YES; ONLY_ACTIVE_ARCH = YES;};};
- 9609A256A79253DD705A918E = {isa = XCBuildConfiguration; name = Release; buildSettings = {PRODUCT_NAME = OlympiadLabUITests; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = org.olympiadlab.mac.uitests; TEST_TARGET_NAME = OlympiadLab; CODE_SIGN_STYLE = Automatic; CODE_SIGN_IDENTITY = "-";};};
- 862894B703A6DEDF96A9DD6C = {isa = XCConfigurationList; buildConfigurations = (89E1FD6268CC0F221A2BE178, E6DE6C99132752C914FEF632); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
- 10F22E9B1C74CB19D5242D9B = {isa = XCConfigurationList; buildConfigurations = (1FF75C81AE4E5380C32AD715, 180073E370966163BFFC2B65); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
- 2C89FC06BA9452D155609FB8 = {isa = XCConfigurationList; buildConfigurations = (94C1D7A82E2F92E70C5BA5D8, 9609A256A79253DD705A918E); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
- 582681C2EAE02B3F3D399C0C = {isa = XCLocalSwiftPackageReference; relativePath = "Packages/OlympiadKit";};
- C8DE0F97A49CC5169EC28CC3 = {isa = XCSwiftPackageProductDependency; package = 582681C2EAE02B3F3D399C0C; productName = OlympiadCore;};
- 3612E39469DF943CD6843090 = {isa = XCSwiftPackageProductDependency; package = 582681C2EAE02B3F3D399C0C; productName = OlympiadPersistence;};
- 22E1CB355CFAA87799826140 = {isa = XCSwiftPackageProductDependency; package = 582681C2EAE02B3F3D399C0C; productName = OlympiadContent;};
- };
- rootObject = 98F54143AB4E86B28C3AFEE0;
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 71;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		47B5F7FC54F41AD57A142B93 /* OlympiadContent in Frameworks */ = {isa = PBXBuildFile; productRef = 22E1CB355CFAA87799826140 /* OlympiadContent */; };
+		4CFCE782258B30CF52A19550 /* OlympiadPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = 3612E39469DF943CD6843090 /* OlympiadPersistence */; };
+		8EF0A1D07DC79B7C1D0D3252 /* SampleContent in Resources */ = {isa = PBXBuildFile; fileRef = 433CDFECFBC5711BE2EE148B /* SampleContent */; };
+		D082E785EA5A803E6B203698 /* OlympiadCore in Frameworks */ = {isa = PBXBuildFile; productRef = C8DE0F97A49CC5169EC28CC3 /* OlympiadCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D799BAE6088A90139B415FCC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D1043473D55BFA90E8530D3;
+			remoteInfo = OlympiadLab;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		433CDFECFBC5711BE2EE148B /* SampleContent */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SampleContent; path = Tests/Fixtures/Content/SampleContent; sourceTree = SOURCE_ROOT; };
+		A6E83CBB3BA467BFCA77A293 /* OlympiadLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OlympiadLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B544762E152D9ED37AF63E5D /* OlympiadLabUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OlympiadLabUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5FD7C6369F9C8161222A5ABE /* Tests/OlympiadLabUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Tests/OlympiadLabUITests; sourceTree = "<group>"; };
+		CCE57DCE79049C6511372AE8 /* App/OlympiadLab */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = App/OlympiadLab; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		66CF808585FDD22FEB6BDEB3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE710A58EBC1F90F7927A11A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D082E785EA5A803E6B203698 /* OlympiadCore in Frameworks */,
+				4CFCE782258B30CF52A19550 /* OlympiadPersistence in Frameworks */,
+				47B5F7FC54F41AD57A142B93 /* OlympiadContent in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DC76E9F0C0006E8F919E0C51 = {
+			isa = PBXGroup;
+			children = (
+				CCE57DCE79049C6511372AE8 /* App/OlympiadLab */,
+				5FD7C6369F9C8161222A5ABE /* Tests/OlympiadLabUITests */,
+				433CDFECFBC5711BE2EE148B /* SampleContent */,
+				FBDC4F23F93125BBEEAE800C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FBDC4F23F93125BBEEAE800C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A6E83CBB3BA467BFCA77A293 /* OlympiadLab.app */,
+				B544762E152D9ED37AF63E5D /* OlympiadLabUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		21A4721043EF7FE8B14BE5D9 /* OlympiadLabUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2C89FC06BA9452D155609FB8 /* Build configuration list for PBXNativeTarget "OlympiadLabUITests" */;
+			buildPhases = (
+				725BD986F6C6FAF826718928 /* Sources */,
+				66CF808585FDD22FEB6BDEB3 /* Frameworks */,
+				35CE0A45A4EDB93CE3E4738F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B6EBBA31D46E8F71AE1B6924 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5FD7C6369F9C8161222A5ABE /* Tests/OlympiadLabUITests */,
+			);
+			name = OlympiadLabUITests;
+			productName = OlympiadLabUITests;
+			productReference = B544762E152D9ED37AF63E5D /* OlympiadLabUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		7D1043473D55BFA90E8530D3 /* OlympiadLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10F22E9B1C74CB19D5242D9B /* Build configuration list for PBXNativeTarget "OlympiadLab" */;
+			buildPhases = (
+				9EF48C4924F9C55C0730D025 /* Sources */,
+				FE710A58EBC1F90F7927A11A /* Frameworks */,
+				964C11115A2B667F57890A72 /* Resources */,
+				42DAC1B089F6F7453E274ED6 /* Bundle local contest library */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CCE57DCE79049C6511372AE8 /* App/OlympiadLab */,
+			);
+			name = OlympiadLab;
+			packageProductDependencies = (
+				C8DE0F97A49CC5169EC28CC3 /* OlympiadCore */,
+				3612E39469DF943CD6843090 /* OlympiadPersistence */,
+				22E1CB355CFAA87799826140 /* OlympiadContent */,
+			);
+			productName = OlympiadLab;
+			productReference = A6E83CBB3BA467BFCA77A293 /* OlympiadLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					21A4721043EF7FE8B14BE5D9 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 7D1043473D55BFA90E8530D3;
+					};
+					7D1043473D55BFA90E8530D3 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = 862894B703A6DEDF96A9DD6C /* Build configuration list for PBXProject "OlympiadLab" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DC76E9F0C0006E8F919E0C51;
+			packageReferences = (
+				582681C2EAE02B3F3D399C0C /* XCLocalSwiftPackageReference "Packages/OlympiadKit" */,
+			);
+			productRefGroup = FBDC4F23F93125BBEEAE800C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7D1043473D55BFA90E8530D3 /* OlympiadLab */,
+				21A4721043EF7FE8B14BE5D9 /* OlympiadLabUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		35CE0A45A4EDB93CE3E4738F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		964C11115A2B667F57890A72 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EF0A1D07DC79B7C1D0D3252 /* SampleContent in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		42DAC1B089F6F7453E274ED6 /* Bundle local contest library */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Scripts/stage-contests.py",
+				"$(SRCROOT)/Scripts/beaver-keys.json",
+				"$(SRCROOT)/Scripts/kangaroo-2025-key.json",
+				"$(SRCROOT)/Scripts/extract-beaver-questions.swift",
+			);
+			name = "Bundle local contest library";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ContestArchive",
+				"$(TARGET_TEMP_DIR)/ContestArchiveStaging",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nexec /usr/bin/python3 -B \"$SRCROOT/Scripts/stage-contests.py\" \"${OLYMPIAD_CONTEST_SOURCE:-$SRCROOT/output}\" \"$SCRIPT_OUTPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_1\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		725BD986F6C6FAF826718928 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EF48C4924F9C55C0730D025 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B6EBBA31D46E8F71AE1B6924 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D1043473D55BFA90E8530D3 /* OlympiadLab */;
+			targetProxy = D799BAE6088A90139B415FCC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		180073E370966163BFFC2B65 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/OlympiadLab/OlympiadLab.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1.0.1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.olympiadlab.mac;
+				PRODUCT_NAME = OlympiadLab;
+			};
+			name = Release;
+		};
+		1FF75C81AE4E5380C32AD715 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/OlympiadLab/OlympiadLab.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1.0.1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				MARKETING_VERSION = 1.0.1;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.olympiadlab.mac;
+				PRODUCT_NAME = OlympiadLab;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		89E1FD6268CC0F221A2BE178 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		94C1D7A82E2F92E70C5BA5D8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.olympiadlab.mac.uitests;
+				PRODUCT_NAME = OlympiadLabUITests;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TEST_TARGET_NAME = OlympiadLab;
+			};
+			name = Debug;
+		};
+		9609A256A79253DD705A918E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.olympiadlab.mac.uitests;
+				PRODUCT_NAME = OlympiadLabUITests;
+				TEST_TARGET_NAME = OlympiadLab;
+			};
+			name = Release;
+		};
+		E6DE6C99132752C914FEF632 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		10F22E9B1C74CB19D5242D9B /* Build configuration list for PBXNativeTarget "OlympiadLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1FF75C81AE4E5380C32AD715 /* Debug */,
+				180073E370966163BFFC2B65 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2C89FC06BA9452D155609FB8 /* Build configuration list for PBXNativeTarget "OlympiadLabUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				94C1D7A82E2F92E70C5BA5D8 /* Debug */,
+				9609A256A79253DD705A918E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		862894B703A6DEDF96A9DD6C /* Build configuration list for PBXProject "OlympiadLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				89E1FD6268CC0F221A2BE178 /* Debug */,
+				E6DE6C99132752C914FEF632 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		582681C2EAE02B3F3D399C0C /* XCLocalSwiftPackageReference "Packages/OlympiadKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/OlympiadKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		22E1CB355CFAA87799826140 /* OlympiadContent */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C /* XCLocalSwiftPackageReference "Packages/OlympiadKit" */;
+			productName = OlympiadContent;
+		};
+		3612E39469DF943CD6843090 /* OlympiadPersistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C /* XCLocalSwiftPackageReference "Packages/OlympiadKit" */;
+			productName = OlympiadPersistence;
+		};
+		C8DE0F97A49CC5169EC28CC3 /* OlympiadCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C /* XCLocalSwiftPackageReference "Packages/OlympiadKit" */;
+			productName = OlympiadCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
 }

@@ -47,7 +47,7 @@ final class AppModel {
         archivedContests = directory.map(ArchivedContest.load(in:)) ?? []
         let session = Self.testSession
         credentials = LocalCredentials(
-            service: "org.olympiadlab.mac.credentials",
+            service: (Bundle.main.bundleIdentifier ?? "org.olympiadlab.mac") + ".credentials",
             ephemeral: session != nil
         )
     }
@@ -192,6 +192,11 @@ final class AppModel {
         configuredParent = true
         role = .parent
         recoveryCode = code
+    }
+
+    func recoveryRetryDate() -> Date? {
+        // Verification still enforces the limit and reports Keychain errors.
+        try? credentials.recoveryRetryDate()
     }
 
     func recoverParent(code: String, password: String) async throws {

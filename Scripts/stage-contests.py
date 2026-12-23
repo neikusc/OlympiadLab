@@ -102,7 +102,7 @@ def numeric_rule(question):
     return {"kind": "numeric", "accepted": accepted, "precision": precision, "tolerance": tolerance}
 
 
-def answer_sheet(series, year, paper, solutions, paper_digest, target, cache):
+def answer_sheet(series, year, paper, solutions, paper_digest, target, cache, data):
     if series == "cemc-bcc-grade-5-6" and year in BEAVER_KEYS:
         key = BEAVER_KEYS[year]
         if paper_digest != key["problemsSHA256"] or not solutions.is_file() or digest(solutions) != key["solutionsSHA256"]:
@@ -111,8 +111,7 @@ def answer_sheet(series, year, paper, solutions, paper_digest, target, cache):
         return {"choices": list("ABCD"), "questions": questions, "answerKey": list(key["answers"])}
 
     metadata = paper.with_name("contest.json")
-    if metadata.is_file():
-        data = json.loads(metadata.read_text(encoding="utf-8"))
+    if data is not None:
         if paper.is_file() and data.get("source", {}).get("sha256") != paper_digest:
             raise ValueError(f"The question metadata does not match {paper}")
         questions = data["questions"]
@@ -122,19 +121,26 @@ def answer_sheet(series, year, paper, solutions, paper_digest, target, cache):
         options = None
         key = []
         for question in questions:
+            artwork = question.get("artwork")
             choices = []
             for option in question.get("choices", []):
                 choice = {"id": option["id"], "text": option.get("text")}
                 if option.get("image"):
                     choice["figure"] = copy_figure(paper.parent, target, option["image"], f"Illustration for choice {option['id']}")
-                if not (choice.get("text") or choice.get("figure")):
+                if not (choice.get("text") or choice.get("figure") or artwork):
                     raise ValueError(f"Missing choice content in {metadata}, question {question['number']}")
                 choices.append(choice)
             figures = [copy_figure(paper.parent, target, figure["file"], figure.get("alt") or "Question illustration")
                        for figure in question.get("figures", [])]
             if not question["statement"].strip():
                 raise ValueError(f"Missing question statement in {metadata}, question {question['number']}")
-            native = {"statement": question["statement"], "figures": figures, "choices": choices}
+            native = {"figures": figures, "choices": choices}
+            if artwork:
+                # The artwork already shows the problem text and printed choices.
+                native["artwork"] = copy_figure(paper.parent, target, artwork["file"],
+                                                artwork.get("alt") or question["statement"])
+            else:
+                native["statement"] = question["statement"]
             if question.get("type") == "numeric":
                 native["numericRule"] = numeric_rule(question)
                 key.append("")
@@ -171,21 +177,28 @@ def stage(source, destination, cache):
         if contest_id in known_ids:
             raise ValueError(f"Duplicate contest ID: {contest_id}")
         known_ids.add(contest_id)
+        metadata = folder / "contest.json"
+        data = json.loads(metadata.read_text(encoding="utf-8")) if metadata.is_file() else None
         title, subject, grades = SERIES.get(series.name, (series.name.replace("-", " ").title(), "Other", "Unspecified"))
+        if data:
+            title = data.get("series_title") or title
+            subject = data.get("subject") or subject
+            if data.get("grades"):
+                grades = "–".join(map(str, data["grades"]))
         target = destination / contest_id
         target.mkdir()
         solutions = folder / "solutions.pdf"
         if paper.is_file():
             check_pdf(paper)
-        paper_digest = digest(paper if paper.is_file() else folder / "contest.json")
-        sheet = answer_sheet(series.name, folder.name, paper, solutions, paper_digest, target, cache)
+        paper_digest = digest(paper if paper.is_file() else metadata)
+        sheet = answer_sheet(series.name, folder.name, paper, solutions, paper_digest, target, cache, data)
         if "answerKey" in sheet and (len(sheet["answerKey"]) != len(sheet["questions"])
                                      or any(answer != "" if "numericRule" in question else answer not in sheet["choices"]
                                             for question, answer in zip(sheet["questions"], sheet["answerKey"]))):
             raise ValueError(f"Invalid answer key for {paper}")
         revision = paper_digest
         if paper.is_file() and any("numericRule" in question for question in sheet["questions"]):
-            metadata_digest = digest(folder / "contest.json")
+            metadata_digest = digest(metadata)
             revision = hashlib.sha256(f"{paper_digest}:{metadata_digest}".encode()).hexdigest()
         contests.append({
             "id": contest_id, "title": title, "subject": subject, "year": int(folder.name),

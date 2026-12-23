@@ -117,6 +117,8 @@ private struct AccessView: View {
     @State private var passphrase = ""
     @State private var name = ""
     @State private var code = ""
+    @State private var retryDate: Date?
+    @State private var recoveryError: String?
 
     private enum Mode: Identifiable {
         case student(StudentProfile), parent, developer, create, setup, recover
@@ -191,16 +193,30 @@ private struct AccessView: View {
             VStack(alignment: .leading, spacing: 15) {
                 Text(mode.title).font(.title2.bold())
                 if case .create = mode { TextField("Name", text: $name) }
-                if case .recover = mode { TextField("Recovery code", text: $code) }
-                SecureField(mode.id == "create" ? "Passphrase (optional)" : "Passphrase", text: $passphrase)
+                if case .recover = mode {
+                    SecureField("Recovery code", text: $code)
+                }
+                SecureField(mode.id == "create" ? "Passphrase (optional)" :
+                            mode.id == "recover" ? "New parent passphrase" : "Passphrase", text: $passphrase)
                 if mode.id == "create" {
                     Text("Use at least eight characters or leave blank for one-click access.").foregroundStyle(.secondary)
                 } else if mode.id == "setup" || mode.id == "recover" {
                     Text("Use at least eight characters.").foregroundStyle(.secondary)
                 }
-                if let error = model.error { Text(error).foregroundStyle(.red) }
+                if let error = recoveryError ?? model.error { Text(error).foregroundStyle(.red) }
+                if let retryDate {
+                    Text("Too many attempts. Try again in \(retryDate, style: .timer).")
+                        .monospacedDigit()
+                        .task(id: retryDate) {
+                            while retryDate > .now {
+                                do { try await Task.sleep(for: .seconds(retryDate.timeIntervalSinceNow)) }
+                                catch { return }
+                            }
+                            self.retryDate = nil
+                        }
+                }
                 HStack {
-                    Button("Cancel", role: .cancel) { self.mode = nil }
+                    Button("Cancel", role: .cancel) { model.error = nil; self.mode = nil }
                     Spacer()
                     Button("Continue") {
                         Task {
@@ -211,13 +227,23 @@ private struct AccessView: View {
                                 case .developer: try await model.login(.developer, password: passphrase)
                                 case .create: _ = try await model.createProfile(name: name, password: passphrase)
                                 case .setup: try await model.setupParent(passphrase)
-                                case .recover: try await model.recoverParent(code: code, password: passphrase)
+                                case .recover:
+                                    recoveryError = nil
+                                    do {
+                                        try await model.recoverParent(code: code, password: passphrase)
+                                    } catch {
+                                        retryDate = model.recoveryRetryDate()
+                                        if retryDate == nil || (error as? AppAccessError) != .locked {
+                                            recoveryError = error.localizedDescription
+                                        }
+                                        return
+                                    }
                                 }
                                 self.mode = nil
                             }
                         }
                     }.keyboardShortcut(.defaultAction)
-                        .disabled(model.busy || (mode.id == "create"
+                        .disabled(model.busy || retryDate != nil || (mode.id == "create"
                             ? name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (!passphrase.isEmpty && passphrase.count < 8)
                             : passphrase.isEmpty))
                 }
@@ -227,6 +253,8 @@ private struct AccessView: View {
 
     private func begin(_ mode: Mode) {
         name = ""; passphrase = ""; code = ""; model.error = nil
+        recoveryError = nil
+        retryDate = mode.id == "recover" ? model.recoveryRetryDate() : nil
         self.mode = mode
     }
 

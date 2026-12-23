@@ -7,8 +7,13 @@ import Security
 enum AppAccessError: LocalizedError {
     case denied, locked, invalidPassword, unavailable, cancelled, missingGrade, cryptography
 
+    case malformedRecoveryCode, missingRecoveryCode, incorrectRecoveryCode
+
     var errorDescription: String? {
         switch self {
+        case .malformedRecoveryCode: "Check the recovery code format. Paste both parts of the 73-character code, including the hyphens."
+        case .missingRecoveryCode: "No parent recovery code was found in this Mac account’s Keychain."
+        case .incorrectRecoveryCode: "This recovery code doesn’t match the one saved for this Mac account. Check the latest code before trying again."
         case .denied: "This action needs permission from the appropriate account."
         case .locked: "Too many attempts. Wait a moment and try again."
         case .invalidPassword: "Use a passphrase of at least eight characters."
@@ -89,6 +94,11 @@ final class LocalCredentials {
         }
     }
 
+    func recoveryRetryDate() throws -> Date? {
+        guard let until = try read(Self.recovery)?.until, until > .now else { return nil }
+        return until
+    }
+
     func issueRecoveryCode() throws -> String {
         let code = UUID().uuidString + "-" + UUID().uuidString
         try set(code, for: Self.recovery)
@@ -96,7 +106,20 @@ final class LocalCredentials {
     }
 
     func recoverParent(code: String, newPassword: String) async throws -> String {
-        try verify(code.trimmingCharacters(in: .whitespacesAndNewlines), for: Self.recovery)
+        // Canonicalize only the printed UUIDs. Passphrases remain case-sensitive.
+        let input = code.filter { !$0.isWhitespace }
+            .replacingOccurrences(of: "[‐‑‒–—−]", with: "-", options: .regularExpression)
+        guard input.utf8.count == 73, input.count == 73, input.dropFirst(36).first == "-",
+              let first = UUID(uuidString: String(input.prefix(36))),
+              let second = UUID(uuidString: String(input.suffix(36))) else {
+            throw AppAccessError.malformedRecoveryCode
+        }
+        do {
+            try verify(first.uuidString + "-" + second.uuidString, for: Self.recovery)
+        } catch AppAccessError.denied {
+            guard try exists(Self.recovery) else { throw AppAccessError.missingRecoveryCode }
+            throw AppAccessError.incorrectRecoveryCode
+        }
         if !ephemeral {
             let context = LAContext()
             let allowed = try await context.evaluatePolicy(

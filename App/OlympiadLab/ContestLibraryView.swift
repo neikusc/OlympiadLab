@@ -108,9 +108,9 @@ struct ContestLibraryView: View {
                             ForEach(visibleContests) { contest in
                                 Button { selectedID = contest.id } label: {
                                     VStack(alignment: .leading, spacing: 3) {
-                                        Text(contest.displayTitle).font(StudentReadingStyle.font(16, weight: .semibold))
+                                        Text(contest.displayTitle).font(StudentReadingStyle.font(14.5))
                                         Text("\(model.subject(for: contest)) · Grades \(contest.grades)")
-                                            .font(StudentReadingStyle.font(14)).foregroundStyle(.secondary)
+                                            .font(StudentReadingStyle.font(12.5)).foregroundStyle(.secondary)
                                     }
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding(8)
@@ -127,6 +127,7 @@ struct ContestLibraryView: View {
                             }
                         }
                     }
+                    .accessibilityIdentifier("contest-list")
                 }.padding(16).frame(width: 270)
                 Divider()
                 if let contest = visibleContests.first(where: { $0.id == selectedID }) {
@@ -204,37 +205,77 @@ struct ContestLibraryView: View {
     }
 
     private func answerSheet(_ attempt: ContestAttempt, showLetterChoices: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Button("Previous Question", systemImage: "chevron.left") { question -= 1 }.disabled(question == 0)
-                    .labelStyle(.iconOnly)
+        let controlFont = StudentReadingStyle.font(18, weight: .medium)
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Button { question -= 1 } label: {
+                    Label("Previous", systemImage: "chevron.left")
+                        .font(controlFont)
+                        .frame(minHeight: 30)
+                }
+                .disabled(question == 0)
+                .accessibilityLabel("Previous Question")
+
+                Text("Question").accessibilityHidden(true)
                 Picker("Question", selection: $question) {
                     ForEach(0..<attempt.questionCount, id: \.self) { index in
                         Text("\(index + 1) of \(attempt.questionCount)").tag(index)
                     }
-                }.fixedSize().accessibilityIdentifier("contest-question-picker")
-                Button("Next Question", systemImage: "chevron.right") { question += 1 }.disabled(question + 1 == attempt.questionCount)
-                    .labelStyle(.iconOnly).accessibilityIdentifier("contest-next-question")
-                if showLetterChoices {
-                    ForEach(attempt.choices, id: \.self) { letter in
-                        let selected = attempt.answers[question] == letter
-                        Button(letter) { changeAnswer(letter, attempt: attempt) }
-                            .font(.system(size: 18, weight: .semibold)).buttonStyle(.bordered)
-                            .tint(selected ? .accentColor : .secondary)
-                            .disabled(model.busy)
-                            .accessibilityAddTraits(selected ? .isSelected : [])
-                            .accessibilityIdentifier("contest-answer-\(letter)")
-                    }
                 }
-                if attempt.numericRule(at: question) == nil {
-                    Button("Clear Choice") { changeAnswer(nil, attempt: attempt) }
-                        .disabled(attempt.answers[question] == nil || model.busy)
+                .labelsHidden()
+                .fixedSize()
+                .scaleEffect(1.2)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 3)
+                .accessibilityIdentifier("contest-question-picker")
+
+                Button { question += 1 } label: {
+                    Label("Next", systemImage: "chevron.right")
+                        .font(controlFont)
+                        .frame(minHeight: 30)
                 }
-                Spacer()
+                .disabled(question + 1 == attempt.questionCount)
+                .accessibilityLabel("Next Question")
+                .accessibilityIdentifier("contest-next-question")
+
+                Spacer(minLength: 8)
                 Text("\(attempt.answeredCount) answered").foregroundStyle(.secondary)
-                Button("Submit Contest") { confirmSubmit = true }.disabled(model.busy)
+                Button { confirmSubmit = true } label: {
+                    Text("Submit Contest").font(controlFont).frame(minHeight: 30)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(model.busy)
+            }
+            if attempt.numericRule(at: question) == nil {
+                HStack(alignment: .top, spacing: 8) {
+                    if showLetterChoices {
+                        let columns = [GridItem(.adaptive(minimum: 44, maximum: 44), spacing: 8, alignment: .leading)]
+                        LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
+                            ForEach(attempt.choices, id: \.self) { letter in
+                                let selected = attempt.answers[question] == letter
+                                Button { changeAnswer(letter, attempt: attempt) } label: {
+                                    Text(letter)
+                                        .font(StudentReadingStyle.font(20, weight: .semibold))
+                                        .frame(minWidth: 24, minHeight: 30)
+                                }
+                                .tint(selected ? .accentColor : .secondary)
+                                .disabled(model.busy)
+                                .accessibilityAddTraits(selected ? .isSelected : [])
+                                .accessibilityIdentifier("contest-answer-\(letter)")
+                            }
+                        }
+                        .frame(maxWidth: CGFloat(attempt.choices.count) * 52 - 8, alignment: .leading)
+                    }
+                    Button { changeAnswer(nil, attempt: attempt) } label: {
+                        Text("Clear Choice").font(controlFont).frame(minHeight: 30)
+                    }
+                    .disabled(attempt.answers[question] == nil || model.busy)
+                }
             }
         }
+        .font(controlFont)
+        .controlSize(.large)
+        .buttonStyle(.bordered)
     }
 
     private func questionView(_ problem: ArchivedQuestion, attempt: ContestAttempt, directory: URL) -> some View {
@@ -256,37 +297,41 @@ struct ContestLibraryView: View {
                 if let rule = attempt.numericRule(at: question) {
                     ContestNumericAnswerInput(model: model, attempt: attempt, question: question, rule: rule, zoom: zoom)
                 } else if problem.artwork == nil {
-                    let hasImageChoices = problem.choices.allSatisfy { $0.figure != nil && $0.text == nil }
-                    let hasShortChoices = problem.choices.allSatisfy { $0.figure == nil && ($0.text?.count ?? 0) <= 12 }
-                    let columns = hasImageChoices || hasShortChoices
-                        ? [GridItem(.adaptive(minimum: 160 * zoom), spacing: 10)]
-                        : [GridItem(.flexible())]
-                    LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
-                        ForEach(problem.choices) { option in
-                            let selected = attempt.answers[question] == option.id
-                            Button { changeAnswer(option.id, attempt: attempt) } label: {
-                                HStack(alignment: .center, spacing: 14) {
-                                    Image(systemName: selected ? "largecircle.fill.circle" : "circle")
-                                        .accessibilityHidden(true)
-                                    Text(option.id).bold()
-                                    if let title = option.text, title != option.id {
-                                        Text(verbatim: title).fixedSize(horizontal: false, vertical: true)
-                                    }
-                                    if let figure = option.figure, let image = figure.image(in: directory) {
-                                        ReadableFigureImage(image: image, maxWidth: 190, maxHeight: 135)
-                                            .accessibilityLabel(Text(verbatim: figure.alt))
-                                    }
-                                    Spacer(minLength: 0)
+                    let buttons = ForEach(problem.choices) { option in
+                        let selected = attempt.answers[question] == option.id
+                        Button { changeAnswer(option.id, attempt: attempt) } label: {
+                            HStack(alignment: .center, spacing: 14) {
+                                Image(systemName: selected ? "largecircle.fill.circle" : "circle")
+                                    .accessibilityHidden(true)
+                                Text(option.id).bold()
+                                if let title = option.text, title != option.id {
+                                    Text(verbatim: title).fixedSize(horizontal: false, vertical: true)
                                 }
-                                .font(StudentReadingStyle.font(StudentReadingStyle.answerSize * zoom)).padding(13)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(selected ? Color.accentColor.opacity(0.17) : Color.secondary.opacity(0.08),
-                                        in: RoundedRectangle(cornerRadius: 12))
-                                .contentShape(Rectangle())
-                            }.buttonStyle(.plain).disabled(model.busy)
-                                .accessibilityAddTraits(selected ? .isSelected : [])
-                                .accessibilityIdentifier("contest-answer-\(option.id)")
+                                if let figure = option.figure, let image = figure.image(in: directory) {
+                                    ReadableFigureImage(image: image, maxWidth: 190, maxHeight: 135)
+                                        .accessibilityLabel(Text(verbatim: figure.alt))
+                                }
+                            }
+                            .font(StudentReadingStyle.font(StudentReadingStyle.answerSize * zoom)).padding(13)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(selected ? Color.accentColor.opacity(0.17) : Color.secondary.opacity(0.08),
+                                    in: RoundedRectangle(cornerRadius: 12))
+                            .contentShape(Rectangle())
+                        }.buttonStyle(.plain).disabled(model.busy)
+                            .accessibilityAddTraits(selected ? .isSelected : [])
+                            .accessibilityIdentifier("contest-answer-\(option.id)")
+                    }
+                    if problem.choices.allSatisfy({ $0.figure == nil && $0.text?.contains(where: \.isNewline) != true }) {
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 10) { buttons }
+                                .fixedSize(horizontal: true, vertical: false)
+                            VStack(alignment: .leading, spacing: 10) { buttons }
                         }
+                    } else if problem.choices.allSatisfy({ $0.figure != nil && $0.text == nil }) {
+                        let columns = [GridItem(.adaptive(minimum: 160 * zoom), spacing: 10)]
+                        LazyVGrid(columns: columns, alignment: .leading, spacing: 10) { buttons }
+                    } else {
+                        VStack(alignment: .leading, spacing: 10) { buttons }
                     }
                 }
             }.frame(maxWidth: 850, alignment: .leading).padding(20)

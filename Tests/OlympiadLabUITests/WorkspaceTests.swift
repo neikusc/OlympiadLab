@@ -90,8 +90,15 @@ final class WorkspaceTests: XCTestCase {
         app.buttons["start-bundled-contest"].click()
         let verifiedChoice = app.buttons["contest-answer-B"]
         XCTAssertTrue(verifiedChoice.waitForExistence(timeout: 8))
+        let navigation = app.buttons["contest-next-question"]
+        XCTAssertTrue(navigation.isHittable)
+        XCTAssertEqual(navigation.label, "Next Question")
         verifiedChoice.click()
         XCTAssertTrue(app.staticTexts["1 answered"].waitForExistence(timeout: 8))
+        let screenshot = XCTAttachment(screenshot: app.windows.firstMatch.screenshot())
+        screenshot.name = "Beaver contest navigation"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
         app.buttons["Submit Contest"].click()
         app.windows.firstMatch.sheets.firstMatch.buttons["Submit Answers"].click()
         let scored = app.staticTexts.matching(NSPredicate(format: "value BEGINSWITH %@", "1 of 12 correct")).firstMatch
@@ -101,6 +108,11 @@ final class WorkspaceTests: XCTestCase {
         filter.click()
         app.menuItems["Mathematics"].click()
         let kangaroo = app.buttons["contest-math-kangaroo-usa-grade-5-6-2025"]
+        let contestList = app.scrollViews["contest-list"]
+        XCTAssertTrue(contestList.waitForExistence(timeout: 5))
+        for _ in 0..<4 where !kangaroo.isHittable {
+            contestList.scroll(byDeltaX: 0, deltaY: -450)
+        }
         XCTAssertTrue(kangaroo.waitForExistence(timeout: 8))
         XCTAssertFalse(beaver.exists)
         kangaroo.click()

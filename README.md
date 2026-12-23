@@ -2,6 +2,20 @@
 
 OlympiadLab is a native, offline-first macOS workspace for mathematical practice in grades 3–8. It uses SwiftUI, Swift Charts, and local SQLite storage.
 
+## Screenshots
+
+### Student dashboard
+
+![Student dashboard showing practice options, recent tests, and progress](images/student-dashboard.png)
+
+### Contest practice
+
+![Contest practice showing a math question, a selected answer, and question navigation](images/contest-practice.png)
+
+### Parent workspace
+
+![Parent workspace showing a student profile and its test settings](images/parent-workspace.png)
+
 ## Build and run
 
 Open `OlympiadLab.xcodeproj` in Xcode 26, choose the **OlympiadLab** scheme and **My Mac**, then build and run. The deployment target is macOS 15. Using the command line from the repository root:
